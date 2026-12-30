@@ -3,6 +3,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#061423">
+    <meta name="apple-mobile-web-app-title" content="Swimming Rivals">
+    <!-- Home Screen / PWA App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23061423'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230284c7' stroke='%2300e5ff' stroke-width='6'/%3E%3Crect x='18' y='96' width='144' height='12' rx='6' fill='%230369a1'/%3E%3Crect x='18' y='122' width='144' height='12' rx='6' fill='%23075985'/%3E%3Ccircle cx='90' cy='62' r='26' fill='%23f4c29f'/%3E%3Cpath d='M64 60 A26 26 0 0 1 116 60 Z' fill='%2300e5ff'/%3E%3Crect x='72' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='93' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='64' y='88' width='52' height='36' rx='10' fill='%23ffd166'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23061423'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230284c7' stroke='%2300e5ff' stroke-width='6'/%3E%3Crect x='18' y='96' width='144' height='12' rx='6' fill='%230369a1'/%3E%3Crect x='18' y='122' width='144' height='12' rx='6' fill='%23075985'/%3E%3Ccircle cx='90' cy='62' r='26' fill='%23f4c29f'/%3E%3Cpath d='M64 60 A26 26 0 0 1 116 60 Z' fill='%2300e5ff'/%3E%3Crect x='72' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='93' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='64' y='88' width='52' height='36' rx='10' fill='%23ffd166'/%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Swimming%20Rivals%22%2C%22short_name%22%3A%22SwimRivals%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23061423%22%2C%22theme_color%22%3A%22%23061423%22%7D">
     <title>SWIMMING RIVALS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -248,9 +253,11 @@
                 <div id="eventLabel" class="text-xs text-sky-300 font-semibold mt-0.5">50m Freestyle</div>
             </div>
             <div class="flex items-center gap-2">
+                <button id="howToPlayBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#00e5ff]">? HOW TO PLAY</button>
                 <button id="achievementsBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#ffd166]">🏆 STATS</button>
                 <button id="editSwimmerBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white">👤 SWIMMER</button>
                 <button id="soundToggleBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white">🔊 SFX ON</button>
+                <button id="exitGameBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#ef476f]">✕ EXIT</button>
                 <button id="fullscreenBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white hidden sm:inline-flex">⛶</button>
             </div>
         </div>
@@ -279,28 +286,49 @@
                 <div id="rivalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
             </div>
 
-            <!-- How to Play -->
-            <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2">
-                <div class="text-[10px] uppercase font-bold text-[#00e5ff]">How to Play</div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-sky-100 leading-relaxed">
-                    <div class="bg-[#061423]/75 border border-sky-900/80 rounded-xl p-2.5">
-                        <div class="font-bold text-[#06d6a0] mb-0.5">1. Dive / Push-Off</div>
-                        Tap <span class="font-bold text-white">DIVE / TURN</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">W</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">↑</kbd>) right when <span class="text-[#06d6a0] font-bold">GO!</span> flashes for a fast start.
-                    </div>
-                    <div class="bg-[#061423]/75 border border-sky-900/80 rounded-xl p-2.5">
-                        <div class="font-bold text-[#ffd166] mb-0.5">2. Swim on Rhythm</div>
-                        Tap <span class="font-bold text-white">STROKE</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">Space</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">A</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">D</kbd>) when the bar hits <span class="text-[#06d6a0] font-bold">PERFECT</span>. Chaining perfects speeds up the cadence!
-                    </div>
-                    <div class="bg-[#061423]/75 border border-sky-900/80 rounded-xl p-2.5">
-                        <div class="font-bold text-[#38bdf8] mb-0.5">3. Wall Turns</div>
-                        At the wall, the button glows <span class="text-[#ffd166] font-bold">amber</span> then <span class="text-[#06d6a0] font-bold">green</span>. Hit it on green for a <span class="font-bold text-white">PERFECT TURN</span>!
-                    </div>
-                </div>
-            </div>
-
             <button id="enterPoolBtn" class="btn-accent py-3.5 rounded-xl pixel-font text-xs sm:text-sm tracking-wide shadow-xl mt-1">
                 ENTER POOL →
             </button>
+        </div>
+    </div>
+
+    <!-- ==================== HOW TO PLAY MODAL ==================== -->
+    <div id="howToPlayModal" class="hidden fixed inset-0 z-50 bg-[#04111d]/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#0b2239] border-2 border-[#00e5ff] rounded-2xl p-5 shadow-2xl flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-sky-900 pb-2">
+                <div class="pixel-font text-xs sm:text-sm text-[#00e5ff]">HOW TO PLAY</div>
+                <button id="closeHowToPlayBtn" class="btn-retro px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-sky-100 leading-relaxed">
+                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
+                    <div class="font-bold text-[#06d6a0] mb-1">1. Dive / Push-Off</div>
+                    Tap <span class="font-bold text-white">DIVE / TURN</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">W</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">↑</kbd>) right when <span class="text-[#06d6a0] font-bold">GO!</span> flashes for a fast start.
+                </div>
+                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
+                    <div class="font-bold text-[#ffd166] mb-1">2. Swim on Rhythm</div>
+                    Tap <span class="font-bold text-white">STROKE</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">Space</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">A</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">D</kbd>) when the bar hits <span class="text-[#06d6a0] font-bold">PERFECT</span>. Chaining perfects speeds up the cadence!
+                </div>
+                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
+                    <div class="font-bold text-[#38bdf8] mb-1">3. Wall Turns</div>
+                    At the wall, the button glows <span class="text-[#ffd166] font-bold">amber</span> then <span class="text-[#06d6a0] font-bold">green</span>. Hit it on green for a <span class="font-bold text-white">PERFECT TURN</span>!
+                </div>
+            </div>
+            <button id="howToPlayGotItBtn" class="btn-accent py-2.5 rounded-xl pixel-font text-[10px] sm:text-xs">GOT IT!</button>
+        </div>
+    </div>
+
+    <!-- ==================== EXIT GAME SCREEN ==================== -->
+    <div id="exitScreen" class="hidden w-full h-full flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,#0f3b66_0%,#061423_75%)]">
+        <div class="w-full max-w-md bg-[#0b2239]/95 border-2 border-[#1e4d7a] rounded-2xl p-6 shadow-2xl text-center flex flex-col gap-4">
+            <div class="text-5xl">🏊</div>
+            <div class="pixel-font text-base sm:text-lg text-[#00e5ff]">THANKS FOR PLAYING!</div>
+            <p class="text-xs text-sky-200 leading-relaxed">
+                Your progress, medals, and Personal Bests are saved automatically. You can close this tab or jump back into the pool anytime.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="exitBackToTitleBtn" class="btn-retro py-3 rounded-xl pixel-font text-[10px] text-white">TITLE SCREEN</button>
+                <button id="exitResumeBtn" class="btn-accent py-3 rounded-xl pixel-font text-[10px]">BACK TO CAREER</button>
+            </div>
         </div>
     </div>
 
@@ -1521,6 +1549,34 @@
         };
     }
     document.getElementById('startCareerBtn').onclick = openMenuFromLanding;
+    document.getElementById('howToPlayBtn').onclick = () => {
+        playTone(540, 0.05);
+        document.getElementById('howToPlayModal').classList.remove('hidden');
+    };
+    const closeHowToPlay = () => {
+        playTone(460, 0.05);
+        document.getElementById('howToPlayModal').classList.add('hidden');
+    };
+    document.getElementById('closeHowToPlayBtn').onclick = closeHowToPlay;
+    document.getElementById('howToPlayGotItBtn').onclick = closeHowToPlay;
+
+    document.getElementById('exitGameBtn').onclick = () => {
+        playTone(360, 0.08, 'triangle', 0.06);
+        document.getElementById('menuScreen').classList.add('hidden');
+        document.getElementById('exitScreen').classList.remove('hidden');
+    };
+    document.getElementById('exitResumeBtn').onclick = () => {
+        playTone(520, 0.05);
+        document.getElementById('exitScreen').classList.add('hidden');
+        document.getElementById('menuScreen').classList.remove('hidden');
+        renderMenu();
+    };
+    document.getElementById('exitBackToTitleBtn').onclick = () => {
+        playTone(480, 0.05);
+        document.getElementById('exitScreen').classList.add('hidden');
+        document.getElementById('titleScreen').classList.remove('hidden');
+    };
+
     document.getElementById('achievementsBtn').onclick = () => {
         playTone(600, 0.05);
         document.getElementById('menuScreen').classList.add('hidden');
