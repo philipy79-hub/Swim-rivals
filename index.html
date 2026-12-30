@@ -599,7 +599,7 @@
             if (raw) {
                 const parsed = JSON.parse(raw);
                 if (!parsed.profile) parsed.profile = { name: 'YOU', gender: 'male', suitColor: '#00e5ff' };
-                if (!parsed.beaten) parsed.beaten = { club: [], county: [], regional: [], national: [] };
+                if (!parsed.beaten) parsed.beaten = {};
                 if (!parsed.pbs) parsed.pbs = {};
                 if (!parsed.ghosts) parsed.ghosts = {};
                 if (!parsed.medals) parsed.medals = { club: { bronze: false, silver: false, gold: false }, county: { bronze: false, silver: false, gold: false }, regional: { bronze: false, silver: false, gold: false }, national: { bronze: false, silver: false, gold: false } };
@@ -607,7 +607,7 @@
             }
         } catch (_) {}
         return {
-            beaten: { club: [], county: [], regional: [], national: [] },
+            beaten: {},
             medals: {
                 club: { bronze: false, silver: false, gold: false },
                 county: { bronze: false, silver: false, gold: false },
@@ -631,20 +631,35 @@
     let selectedTierId = 'club';
     let selectedRivalIdx = 0;
 
+    function getCurrentEventKey() {
+        return `${selectedStroke}_${selectedDist}`;
+    }
+
+    function getBeatenForEvent(evKey, tierId) {
+        if (!saveData.beaten || typeof saveData.beaten !== 'object') saveData.beaten = {};
+        if (!saveData.beaten[evKey] || Array.isArray(saveData.beaten[evKey])) {
+            saveData.beaten[evKey] = { club: [], county: [], regional: [], national: [] };
+        }
+        if (!Array.isArray(saveData.beaten[evKey][tierId])) {
+            saveData.beaten[evKey][tierId] = [];
+        }
+        return saveData.beaten[evKey][tierId];
+    }
+
     function getWR(stroke, dist) {
         const table = WORLD_RECORDS_SCM[stroke] || WORLD_RECORDS_SCM.free;
         return table[dist] || table[100] || 50;
     }
 
-    function isTierUnlocked(tierIdx) {
+    function isTierUnlocked(tierIdx, evKey = getCurrentEventKey()) {
         if (tierIdx === 0) return true;
         const prev = TIERS[tierIdx - 1];
-        return (saveData.beaten[prev.id] || []).length >= prev.rivals.length;
+        return getBeatenForEvent(evKey, prev.id).length >= prev.rivals.length;
     }
 
-    function isRivalUnlocked(tierId, rIdx) {
+    function isRivalUnlocked(tierId, rIdx, evKey = getCurrentEventKey()) {
         if (rIdx === 0) return true;
-        const beaten = saveData.beaten[tierId] || [];
+        const beaten = getBeatenForEvent(evKey, tierId);
         return beaten.includes(rIdx - 1);
     }
 
@@ -652,7 +667,15 @@
     function renderLanding() {
         const profile = saveData.profile || (saveData.profile = { name: 'YOU', gender: 'male', suitColor: '#00e5ff' });
         const nameInput = document.getElementById('swimmerNameInput');
-        if (nameInput) nameInput.value = profile.name || 'YOU';
+        if (nameInput) {
+            if (document.activeElement !== nameInput) {
+                nameInput.value = profile.name || 'YOU';
+            }
+            nameInput.oninput = () => {
+                profile.name = nameInput.value.toUpperCase().slice(0, 12);
+                persistSave();
+            };
+        }
 
         const badge = document.getElementById('swimmerPreviewBadge');
         if (badge) {
@@ -665,6 +688,7 @@
             btn.classList.toggle('ring-2', active);
             btn.classList.toggle('ring-[#00e5ff]', active);
             btn.onclick = () => {
+                if (nameInput) profile.name = nameInput.value.toUpperCase().slice(0, 12);
                 profile.gender = btn.dataset.gender;
                 playTone(500, 0.05);
                 persistSave();
@@ -682,6 +706,7 @@
                 sw.style.background = col;
                 sw.title = col;
                 sw.onclick = () => {
+                    if (nameInput) profile.name = nameInput.value.toUpperCase().slice(0, 12);
                     profile.suitColor = col;
                     playTone(580, 0.05);
                     persistSave();
@@ -715,7 +740,7 @@
 
         TIERS.forEach(t => {
             const m = (saveData.medals && saveData.medals[t.id]) || { bronze: false, silver: false, gold: false };
-            const beatenCount = (saveData.beaten[t.id] || []).length;
+            const beatenCount = getBeatenForEvent(getCurrentEventKey(), t.id).length;
             totalRivals += beatenCount;
             if (m.bronze) totalMedals++;
             if (m.silver) totalMedals++;
@@ -816,10 +841,15 @@
         document.getElementById('pbBadge').textContent = pb ? `PB: ${pb.toFixed(2)}s` : 'PB: --';
 
         // Tiers
+        const evKeyForMenu = getCurrentEventKey();
+        if (!isTierUnlocked(TIERS.findIndex(t => t.id === selectedTierId), evKeyForMenu)) {
+            selectedTierId = 'club';
+            selectedRivalIdx = 0;
+        }
         const tierWrap = document.getElementById('tierButtons');
         tierWrap.innerHTML = '';
         TIERS.forEach((t, idx) => {
-            const unlocked = isTierUnlocked(idx);
+            const unlocked = isTierUnlocked(idx, evKeyForMenu);
             const active = t.id === selectedTierId;
             const btn = document.createElement('button');
             btn.disabled = !unlocked;
@@ -837,13 +867,16 @@
 
         // Rivals
         const tier = TIERS.find(t => t.id === selectedTierId);
-        const beaten = saveData.beaten[tier.id] || [];
+        const beaten = getBeatenForEvent(evKeyForMenu, tier.id);
+        if (!isRivalUnlocked(tier.id, selectedRivalIdx, evKeyForMenu)) {
+            selectedRivalIdx = 0;
+        }
         document.getElementById('tierProgressText').textContent = `${beaten.length}/5 BEATEN`;
 
         const rivalGrid = document.getElementById('rivalGrid');
         rivalGrid.innerHTML = '';
         tier.rivals.forEach((r, idx) => {
-            const unlocked = isRivalUnlocked(tier.id, idx);
+            const unlocked = isRivalUnlocked(tier.id, idx, evKeyForMenu);
             const isBeaten = beaten.includes(idx);
             const active = idx === selectedRivalIdx;
             const targetTime = wr * r.factor;
@@ -1184,17 +1217,17 @@
 
         let unlockMsg = '';
         if (won) {
-            const arr = saveData.beaten[game.tier.id] || (saveData.beaten[game.tier.id] = []);
+            const arr = getBeatenForEvent(evKey, game.tier.id);
             if (!arr.includes(selectedRivalIdx)) {
                 arr.push(selectedRivalIdx);
                 if (selectedRivalIdx + 1 < game.tier.rivals.length) {
-                    unlockMsg = `Unlocked Rival #${selectedRivalIdx + 2}: ${game.tier.rivals[selectedRivalIdx + 1].name}!`;
+                    unlockMsg = `Unlocked Rival #${selectedRivalIdx + 2}: ${game.tier.rivals[selectedRivalIdx + 1].name} (${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short})!`;
                 } else {
                     const tIdx = TIERS.findIndex(t => t.id === game.tier.id);
                     if (tIdx + 1 < TIERS.length) {
-                        unlockMsg = `Tier Complete! Unlocked ${TIERS[tIdx + 1].name} Tier!`;
+                        unlockMsg = `Tier Complete! Unlocked ${TIERS[tIdx + 1].name} Tier for ${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short}!`;
                     } else {
-                        unlockMsg = `You conquered the National Championship!`;
+                        unlockMsg = `You conquered the National Championship in ${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short}!`;
                     }
                 }
             }
