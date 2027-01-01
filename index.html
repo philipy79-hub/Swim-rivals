@@ -1,720 +1,723 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Swimming Rivals</title>
+    <!-- Mobile Web App / Fullscreen Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Swim Rivals">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#061423">
-    <meta name="apple-mobile-web-app-title" content="Swimming Rivals">
-    <!-- Home Screen / PWA App Icon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23061423'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230284c7' stroke='%2300e5ff' stroke-width='6'/%3E%3Crect x='18' y='96' width='144' height='12' rx='6' fill='%230369a1'/%3E%3Crect x='18' y='122' width='144' height='12' rx='6' fill='%23075985'/%3E%3Ccircle cx='90' cy='62' r='26' fill='%23f4c29f'/%3E%3Cpath d='M64 60 A26 26 0 0 1 116 60 Z' fill='%2300e5ff'/%3E%3Crect x='72' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='93' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='64' y='88' width='52' height='36' rx='10' fill='%23ffd166'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23061423'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230284c7' stroke='%2300e5ff' stroke-width='6'/%3E%3Crect x='18' y='96' width='144' height='12' rx='6' fill='%230369a1'/%3E%3Crect x='18' y='122' width='144' height='12' rx='6' fill='%23075985'/%3E%3Ccircle cx='90' cy='62' r='26' fill='%23f4c29f'/%3E%3Cpath d='M64 60 A26 26 0 0 1 116 60 Z' fill='%2300e5ff'/%3E%3Crect x='72' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='93' y='56' width='15' height='10' rx='3' fill='%230f172a'/%3E%3Crect x='64' y='88' width='52' height='36' rx='10' fill='%23ffd166'/%3E%3C/svg%3E">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Swimming%20Rivals%22%2C%22short_name%22%3A%22SwimRivals%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23061423%22%2C%22theme_color%22%3A%22%23061423%22%7D">
-    <title>SWIMMING RIVALS</title>
+    <meta name="theme-color" content="#061626">
+    <!-- Custom App Icons (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23061626'/%3E%3Cpath d='M0 78 Q32 62 64 78 T128 78 L128 128 L0 128 Z' fill='%230096c7'/%3E%3Ccircle cx='64' cy='50' r='22' fill='%23ffd166'/%3E%3Crect x='46' y='44' width='36' height='10' rx='5' fill='%2300e5ff' stroke='%23061626' stroke-width='3'/%3E%3Cpath d='M16 96 Q40 84 64 96 T112 96' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23061626'/%3E%3Cpath d='M0 78 Q32 62 64 78 T128 78 L128 128 L0 128 Z' fill='%230096c7'/%3E%3Ccircle cx='64' cy='50' r='22' fill='%23ffd166'/%3E%3Crect x='46' y='44' width='36' height='10' rx='5' fill='%2300e5ff' stroke='%23061626' stroke-width='3'/%3E%3Cpath d='M16 96 Q40 84 64 96 T112 96' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
         html, body {
             margin: 0; padding: 0; width: 100%; height: 100%;
-            overflow: hidden; background: #061423; color: #f8fafc;
-            font-family: 'Inter', system-ui, sans-serif;
+            overflow: hidden; background: #061626; color: #f8fafc;
+            font-family: 'Inter', sans-serif;
         }
         .pixel-font { font-family: 'Press Start 2P', monospace; }
         .btn-retro {
-            background: linear-gradient(180deg, #1b4d7e 0%, #0d2c4a 100%);
-            border: 2px solid #3b82f6;
-            box-shadow: 0 4px 0 #07192c;
-            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+            background: linear-gradient(180deg, #163a5f 0%, #0d253f 100%);
+            border: 2px solid #2b679b;
+            box-shadow: 0 4px 0 #05111d, inset 0 1px 0 rgba(255,255,255,0.18);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
         }
-        .btn-retro:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #07192c; }
+        .btn-retro:hover:not(:disabled) { filter: brightness(1.12); }
+        .btn-retro:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #05111d; }
         .btn-retro:disabled { opacity: 0.45; cursor: not-allowed; }
+
         .btn-accent {
-            background: linear-gradient(180deg, #00e5ff 0%, #0097a7 100%);
-            border: 2px solid #80deea;
-            color: #032028;
-            box-shadow: 0 4px 0 #004e5e;
-            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            background: linear-gradient(180deg, #00e5ff 0%, #0096c7 100%);
+            color: #041524;
+            border: 2px solid #90e0ef;
+            box-shadow: 0 4px 0 #005f85, 0 0 18px rgba(0,229,255,0.35);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
         }
-        .btn-accent:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #004e5e; }
-        .btn-amber {
-            background: linear-gradient(180deg, #ffd166 0%, #d97706 100%) !important;
-            border-color: #fef08a !important;
-            color: #2b1400 !important;
-            box-shadow: 0 0 18px rgba(255, 209, 102, 0.7), 0 4px 0 #78350f !important;
+        .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-accent:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #005f85; }
+
+        .btn-turn-idle {
+            background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+            border: 2px solid #fde68a;
+            color: #1c1917;
+            box-shadow: 0 4px 0 #78350f;
         }
-        .btn-green {
-            background: linear-gradient(180deg, #06d6a0 0%, #047857 100%) !important;
-            border-color: #a7f3d0 !important;
+        .btn-turn-ready {
+            background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important;
+            border: 2px solid #a7f3d0 !important;
             color: #022c22 !important;
-            box-shadow: 0 0 24px rgba(6, 214, 160, 0.9), 0 4px 0 #064e3b !important;
-            animation: pulseGreen 0.35s infinite alternate;
+            box-shadow: 0 4px 0 #064e3b, 0 0 22px rgba(16,185,129,0.75) !important;
+            animation: pulseGlow 0.55s ease-in-out infinite alternate;
         }
-        @keyframes pulseGreen {
+        @keyframes pulseGlow {
             from { transform: scale(1); }
             to { transform: scale(1.04); }
         }
         .menu-scroll::-webkit-scrollbar { width: 6px; }
-        .menu-scroll::-webkit-scrollbar-thumb { background: #1e4d7a; border-radius: 999px; }
-        canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+        .menu-scroll::-webkit-scrollbar-track { background: #061626; }
+        .menu-scroll::-webkit-scrollbar-thumb { background: #1e4d7a; border-radius: 99px; }
 
-        /* Portrait warning on small mobile screens across ALL screens */
+        /* Portrait prompt on mobile phones for consistent landscape experience */
         #rotateOverlay { display: none; }
-        @media (max-width: 768px) and (orientation: portrait) {
+        @media screen and (orientation: portrait) and (max-width: 767px) {
             #rotateOverlay { display: flex !important; }
         }
     </style>
 </head>
-<body>
-    <!-- Error Guard Banner -->
-    <div id="previewErrorBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[150] bg-[#2a0914] border-2 border-[#ef476f] text-[#ffd6e0] px-4 py-2 rounded-lg text-xs max-w-[92vw] shadow-xl"></div>
+<body class="w-full h-full bg-[#061626]">
 
-    <!-- Rotate Device Overlay for narrow portrait mobile screens (ALL screens) -->
-    <div id="rotateOverlay" class="fixed inset-0 z-[120] bg-[#061423]/95 flex-col items-center justify-center p-6 text-center gap-4">
-        <div class="text-5xl animate-bounce">📱</div>
-        <div class="pixel-font text-sm text-[#00e5ff]">ROTATE YOUR DEVICE</div>
-        <p class="text-xs text-sky-200 max-w-xs">Turn your phone to landscape mode for the full-screen experience.</p>
+    <!-- Landscape Orientation Lock Overlay (Mobile Portrait) -->
+    <div id="rotateOverlay" class="fixed inset-0 z-50 bg-[#04101d] flex-col items-center justify-center p-6 text-center gap-4">
+        <div class="text-5xl animate-bounce">📱↻</div>
+        <h2 class="pixel-font text-sm text-[#00e5ff] leading-relaxed">ROTATE YOUR DEVICE</h2>
+        <p class="text-sky-200 text-sm max-w-xs">Swimming Rivals is played in landscape mode for the best pool view and controls.</p>
     </div>
 
-    <!-- ==================== START / TITLE SCREEN ==================== -->
-    <div id="titleScreen" class="w-full h-full flex flex-col items-center justify-center p-4 bg-[radial-gradient(circle_at_50%_20%,#0e4f82_0%,#061423_75%)] relative overflow-hidden">
-        <!-- Subtle pool lane shimmer lines -->
-        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,rgba(2,132,199,0.0)_0%,rgba(2,132,199,0.22)_100%)] pointer-events-none"></div>
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <section id="titleScreen" class="w-full h-full flex flex-col items-center justify-between p-4 sm:p-6 bg-gradient-to-b from-[#04101d] via-[#0a2540] to-[#003554] relative overflow-hidden">
+        <!-- Ambient pool glow -->
+        <div class="absolute inset-0 pointer-events-none opacity-30" style="background: radial-gradient(circle at 50% 65%, #00e5ff 0%, transparent 60%);"></div>
 
-        <div class="relative z-10 flex flex-col items-center text-center max-w-3xl w-full gap-4 sm:gap-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffd166]/15 border border-[#ffd166]/60 pixel-font text-[9px] text-[#ffd166]">
-                🏆 25m SHORT COURSE CHAMPIONSHIP
+        <div class="z-10 text-center mt-2">
+            <div class="inline-block px-3 py-1 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff] text-[10px] font-bold tracking-widest uppercase mb-2">
+                25m Short Course Arcade
             </div>
-
-            <h1 class="pixel-font text-3xl sm:text-5xl text-white leading-tight drop-shadow-[0_6px_0_#004e5e] tracking-wider">
-                SWIMMING <span class="text-[#00e5ff]">RIVALS</span>
+            <h1 class="pixel-font text-xl sm:text-3xl md:text-4xl text-white drop-shadow-[0_4px_0_#005f85] tracking-wider">
+                SWIMMING <span class="text-[#ffd166]">RIVALS</span>
             </h1>
+        </div>
 
-            <!-- 5 Swimmers Facing Forward Holding Trophies -->
-            <div class="w-full max-w-2xl px-2">
-                <svg viewBox="0 0 600 185" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" aria-label="Five swimmers holding trophies">
-                    <!-- Glowing Podium / Pool Deck -->
-                    <rect x="20" y="156" width="560" height="22" rx="8" fill="#0b2239" stroke="#1e4d7a" stroke-width="3"/>
-                    <rect x="36" y="160" width="528" height="4" rx="2" fill="#00e5ff" opacity="0.35"/>
+        <!-- 5 Swimmers Facing Forward Holding Trophies -->
+        <div class="z-10 w-full max-w-4xl flex items-end justify-center px-2">
+            <svg viewBox="0 0 800 260" class="w-full max-h-[48vh] drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                <!-- Podium Deck -->
+                <rect x="40" y="218" width="720" height="30" rx="8" fill="#0d253f" stroke="#2b679b" stroke-width="3"/>
+                <rect x="60" y="226" width="680" height="6" rx="3" fill="#00e5ff" opacity="0.5"/>
 
-                    <!-- Swimmer 1 (Far Left - Bronze Trophy) -->
-                    <g transform="translate(80, 18)">
-                        <!-- Legs -->
-                        <rect x="-11" y="108" width="9" height="32" rx="3" fill="#f4c29f"/>
-                        <rect x="2" y="108" width="9" height="32" rx="3" fill="#f4c29f"/>
-                        <!-- Torso / Suit -->
-                        <rect x="-16" y="64" width="32" height="48" rx="6" fill="#f97316"/>
-                        <!-- Raised Arm holding trophy -->
-                        <rect x="-26" y="42" width="10" height="32" rx="4" fill="#f4c29f"/>
-                        <rect x="16" y="66" width="9" height="30" rx="4" fill="#f4c29f"/>
-                        <!-- Head & Cap -->
-                        <circle cx="0" cy="46" r="16" fill="#f4c29f"/>
-                        <path d="M-16 44 A16 16 0 0 1 16 44 Z" fill="#f97316"/>
-                        <!-- Goggles & Smile -->
-                        <rect x="-10" y="42" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <rect x="2" y="42" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <path d="M-5 54 Q0 58 5 54" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <!-- Trophy -->
-                        <g transform="translate(-22, 16)">
-                            <path d="M-9 0 H9 L6 14 H-6 Z" fill="#d97706" stroke="#fef08a" stroke-width="1"/>
-                            <rect x="-2" y="14" width="4" height="7" fill="#b45309"/>
-                            <rect x="-7" y="21" width="14" height="4" rx="1" fill="#78350f"/>
-                        </g>
+                <!-- Swimmer 1 (Far Left) -->
+                <g transform="translate(115, 70)">
+                    <rect x="-26" y="72" width="52" height="76" rx="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                    <circle cx="0" cy="40" r="26" fill="#f1c27d" stroke="#7c5024" stroke-width="2.5"/>
+                    <path d="M-26 36 C-26 10, 26 10, 26 36 Z" fill="#ef4444"/>
+                    <rect x="-18" y="34" width="36" height="11" rx="5" fill="#00e5ff" stroke="#061626" stroke-width="2"/>
+                    <path d="M-8 55 Q0 61 8 55" stroke="#5c3a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Trophy -->
+                    <g transform="translate(0, 96)">
+                        <path d="M-12 -16 H12 L8 6 H-8 Z" fill="#cd7f32" stroke="#78350f" stroke-width="2"/>
+                        <rect x="-3" y="6" width="6" height="10" fill="#cd7f32"/>
+                        <rect x="-10" y="16" width="20" height="6" rx="2" fill="#78350f"/>
                     </g>
+                </g>
 
-                    <!-- Swimmer 2 (Mid Left - Silver Trophy) -->
-                    <g transform="translate(190, 14)">
-                        <rect x="-11" y="112" width="9" height="32" rx="3" fill="#e0ac69"/>
-                        <rect x="2" y="112" width="9" height="32" rx="3" fill="#e0ac69"/>
-                        <rect x="-16" y="66" width="32" height="50" rx="6" fill="#06d6a0"/>
-                        <rect x="16" y="42" width="10" height="34" rx="4" fill="#e0ac69"/>
-                        <rect x="-25" y="68" width="9" height="30" rx="4" fill="#e0ac69"/>
-                        <circle cx="0" cy="48" r="16" fill="#e0ac69"/>
-                        <path d="M-16 46 A16 16 0 0 1 16 46 Z" fill="#06d6a0"/>
-                        <rect x="-10" y="44" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <rect x="2" y="44" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <path d="M-5 56 Q0 60 5 56" stroke="#5c3a21" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <g transform="translate(22, 16)">
-                            <path d="M-10 0 H10 L7 15 H-7 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
-                            <rect x="-2" y="15" width="4" height="7" fill="#94a3b8"/>
-                            <rect x="-8" y="22" width="16" height="4" rx="1" fill="#475569"/>
-                        </g>
+                <!-- Swimmer 2 (Mid Left) -->
+                <g transform="translate(255, 58)">
+                    <rect x="-28" y="76" width="56" height="84" rx="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+                    <circle cx="0" cy="42" r="28" fill="#c68642" stroke="#613d19" stroke-width="2.5"/>
+                    <path d="M-28 38 C-28 10, 28 10, 28 38 Z" fill="#3b82f6"/>
+                    <rect x="-19" y="35" width="38" height="12" rx="6" fill="#fde047" stroke="#061626" stroke-width="2"/>
+                    <path d="M-9 58 Q0 65 9 58" stroke="#3b230c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Silver Trophy -->
+                    <g transform="translate(0, 102)">
+                        <path d="M-14 -18 H14 L9 8 H-9 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                        <rect x="-3.5" y="8" width="7" height="11" fill="#cbd5e1"/>
+                        <rect x="-12" y="19" width="24" height="7" rx="2" fill="#475569"/>
                     </g>
+                </g>
 
-                    <!-- Swimmer 3 (Center Champion - Giant Gold Trophy) -->
-                    <g transform="translate(300, 2)">
-                        <rect x="-12" y="122" width="10" height="34" rx="3" fill="#f4c29f"/>
-                        <rect x="2" y="122" width="10" height="34" rx="3" fill="#f4c29f"/>
-                        <rect x="-18" y="72" width="36" height="54" rx="7" fill="#00e5ff"/>
-                        <rect x="-29" y="44" width="11" height="36" rx="4" fill="#f4c29f"/>
-                        <rect x="18" y="44" width="11" height="36" rx="4" fill="#f4c29f"/>
-                        <circle cx="0" cy="52" r="18" fill="#f4c29f"/>
-                        <path d="M-18 50 A18 18 0 0 1 18 50 Z" fill="#00e5ff"/>
-                        <rect x="-11" y="48" width="9" height="6" rx="2" fill="#0f172a"/>
-                        <rect x="2" y="48" width="9" height="6" rx="2" fill="#0f172a"/>
-                        <path d="M-6 61 Q0 66 6 61" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        <!-- Champion Gold Trophy held high -->
-                        <g transform="translate(0, 6)">
-                            <path d="M-15 0 H15 L10 22 H-10 Z" fill="#ffd166" stroke="#fef08a" stroke-width="1.5"/>
-                            <path d="M-15 4 Q-23 4 -21 13 Q-19 18 -12 16" fill="none" stroke="#ffd166" stroke-width="2.5"/>
-                            <path d="M15 4 Q23 4 21 13 Q19 18 12 16" fill="none" stroke="#ffd166" stroke-width="2.5"/>
-                            <rect x="-3" y="22" width="6" height="9" fill="#eab308"/>
-                            <rect x="-11" y="31" width="22" height="6" rx="1" fill="#a16207"/>
-                        </g>
+                <!-- Swimmer 3 (Center Champion) -->
+                <g transform="translate(400, 34)">
+                    <rect x="-34" y="86" width="68" height="98" rx="16" fill="#00e5ff" stroke="#005f85" stroke-width="3.5"/>
+                    <circle cx="0" cy="46" r="32" fill="#ffdbac" stroke="#8d5524" stroke-width="3"/>
+                    <path d="M-32 42 C-32 10, 32 10, 32 42 Z" fill="#00e5ff"/>
+                    <rect x="-22" y="38" width="44" height="13" rx="6.5" fill="#061626" stroke="#ffd166" stroke-width="2.5"/>
+                    <path d="M-10 64 Q0 72 10 64" stroke="#5c3a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <!-- Big Gold Trophy -->
+                    <g transform="translate(0, 114)">
+                        <path d="M-18 -24 H18 L12 10 H-12 Z" fill="#ffd166" stroke="#b45309" stroke-width="2.5"/>
+                        <path d="M-18 -18 C-30 -18, -30 -2, -16 0" fill="none" stroke="#ffd166" stroke-width="4"/>
+                        <path d="M18 -18 C30 -18, 30 -2, 16 0" fill="none" stroke="#ffd166" stroke-width="4"/>
+                        <rect x="-5" y="10" width="10" height="14" fill="#ffd166"/>
+                        <rect x="-15" y="24" width="30" height="9" rx="3" fill="#78350f"/>
                     </g>
+                </g>
 
-                    <!-- Swimmer 4 (Mid Right - Silver Trophy) -->
-                    <g transform="translate(410, 14)">
-                        <rect x="-11" y="112" width="9" height="32" rx="3" fill="#c68642"/>
-                        <rect x="2" y="112" width="9" height="32" rx="3" fill="#c68642"/>
-                        <rect x="-16" y="66" width="32" height="50" rx="6" fill="#c084fc"/>
-                        <rect x="-26" y="42" width="10" height="34" rx="4" fill="#c68642"/>
-                        <rect x="16" y="68" width="9" height="30" rx="4" fill="#c68642"/>
-                        <circle cx="0" cy="48" r="16" fill="#c68642"/>
-                        <path d="M-16 46 A16 16 0 0 1 16 46 Z" fill="#c084fc"/>
-                        <rect x="-10" y="44" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <rect x="2" y="44" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <path d="M-5 56 Q0 60 5 56" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <g transform="translate(-22, 16)">
-                            <path d="M-10 0 H10 L7 15 H-7 Z" fill="#cbd5e1" stroke="#ffffff" stroke-width="1"/>
-                            <rect x="-2" y="15" width="4" height="7" fill="#94a3b8"/>
-                            <rect x="-8" y="22" width="16" height="4" rx="1" fill="#475569"/>
-                        </g>
+                <!-- Swimmer 4 (Mid Right) -->
+                <g transform="translate(545, 58)">
+                    <rect x="-28" y="76" width="56" height="84" rx="14" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+                    <circle cx="0" cy="42" r="28" fill="#8d5524" stroke="#3b230c" stroke-width="2.5"/>
+                    <path d="M-28 38 C-28 10, 28 10, 28 38 Z" fill="#10b981"/>
+                    <rect x="-19" y="35" width="38" height="12" rx="6" fill="#00e5ff" stroke="#061626" stroke-width="2"/>
+                    <path d="M-9 58 Q0 65 9 58" stroke="#291708" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Silver Trophy -->
+                    <g transform="translate(0, 102)">
+                        <path d="M-14 -18 H14 L9 8 H-9 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                        <rect x="-3.5" y="8" width="7" height="11" fill="#e2e8f0"/>
+                        <rect x="-12" y="19" width="24" height="7" rx="2" fill="#475569"/>
                     </g>
+                </g>
 
-                    <!-- Swimmer 5 (Far Right - Bronze Trophy) -->
-                    <g transform="translate(520, 18)">
-                        <rect x="-11" y="108" width="9" height="32" rx="3" fill="#f4c29f"/>
-                        <rect x="2" y="108" width="9" height="32" rx="3" fill="#f4c29f"/>
-                        <rect x="-16" y="64" width="32" height="48" rx="6" fill="#ef476f"/>
-                        <rect x="16" y="42" width="10" height="32" rx="4" fill="#f4c29f"/>
-                        <rect x="-25" y="66" width="9" height="30" rx="4" fill="#f4c29f"/>
-                        <circle cx="0" cy="46" r="16" fill="#f4c29f"/>
-                        <path d="M-16 44 A16 16 0 0 1 16 44 Z" fill="#ef476f"/>
-                        <rect x="-10" y="42" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <rect x="2" y="42" width="8" height="5" rx="2" fill="#0f172a"/>
-                        <path d="M-5 54 Q0 58 5 54" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        <g transform="translate(22, 16)">
-                            <path d="M-9 0 H9 L6 14 H-6 Z" fill="#d97706" stroke="#fef08a" stroke-width="1"/>
-                            <rect x="-2" y="14" width="4" height="7" fill="#b45309"/>
-                            <rect x="-7" y="21" width="14" height="4" rx="1" fill="#78350f"/>
-                        </g>
+                <!-- Swimmer 5 (Far Right) -->
+                <g transform="translate(685, 70)">
+                    <rect x="-26" y="72" width="52" height="76" rx="14" fill="#a855f7" stroke="#581c87" stroke-width="3"/>
+                    <circle cx="0" cy="40" r="26" fill="#f1c27d" stroke="#7c5024" stroke-width="2.5"/>
+                    <path d="M-26 36 C-26 10, 26 10, 26 36 Z" fill="#a855f7"/>
+                    <rect x="-18" y="34" width="36" height="11" rx="5" fill="#ffd166" stroke="#061626" stroke-width="2"/>
+                    <path d="M-8 55 Q0 61 8 55" stroke="#5c3a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Bronze Trophy -->
+                    <g transform="translate(0, 96)">
+                        <path d="M-12 -16 H12 L8 6 H-8 Z" fill="#cd7f32" stroke="#78350f" stroke-width="2"/>
+                        <rect x="-3" y="6" width="6" height="10" fill="#cd7f32"/>
+                        <rect x="-10" y="16" width="20" height="6" rx="2" fill="#78350f"/>
                     </g>
-                </svg>
-            </div>
+                </g>
+            </svg>
+        </div>
 
-            <button id="titleStartBtn" class="btn-accent px-8 py-4 rounded-xl pixel-font text-sm sm:text-base tracking-wide shadow-2xl">
+        <div class="z-10 mb-2 flex flex-col items-center gap-2">
+            <button id="titleStartBtn" class="btn-accent px-8 sm:px-12 py-3.5 sm:py-4 rounded-2xl pixel-font text-xs sm:text-sm tracking-wider">
                 START GAME →
             </button>
+            <span class="text-[10px] text-sky-300/80">Tap to launch fullscreen &amp; build your swimmer</span>
         </div>
-    </div>
+    </section>
 
-    <!-- ==================== LANDING PAGE / SWIMMER CREATOR ==================== -->
-    <div id="landingScreen" class="hidden w-full h-full flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,#0f3b66_0%,#061423_72%)] overflow-y-auto">
-        <div class="w-full max-w-md bg-[#0b2239]/95 border-2 border-[#1e4d7a] rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
+    <!-- ==================== 2. SWIMMER CREATOR ==================== -->
+    <section id="landingScreen" class="hidden w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-b from-[#061626] to-[#0b2a47]">
+        <div class="w-full max-w-2xl bg-[#0b2239]/90 border-2 border-[#1e4d7a] rounded-3xl p-5 sm:p-7 shadow-2xl flex flex-col gap-4">
             <div class="text-center">
-                <div class="pixel-font text-lg text-[#00e5ff]">CREATE SWIMMER</div>
-                <p class="text-xs text-sky-300 mt-1">Customize your racer before hitting the pool.</p>
+                <h2 class="pixel-font text-sm sm:text-lg text-[#00e5ff]">CREATE YOUR SWIMMER</h2>
+                <p class="text-xs text-sky-300 mt-1">Customize your athlete before hitting the blocks.</p>
             </div>
 
-            <div class="flex flex-col items-center gap-2">
-                <div id="swimmerPreviewBadge" class="w-16 h-16 rounded-full border-4 border-white/80 flex items-center justify-center text-3xl shadow-lg" style="background:#00e5ff;">
-                    🏊‍♂️
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <!-- Preview -->
+                <div class="flex flex-col items-center justify-center bg-[#061626] border border-[#1e4d7a] rounded-2xl p-4 gap-3">
+                    <div id="swimmerPreview" class="w-24 h-24 rounded-full border-4 border-[#00e5ff] flex items-center justify-center text-4xl shadow-lg" style="background:#00e5ff;">
+                        🏊
+                    </div>
+                    <div id="previewNameLabel" class="pixel-font text-xs text-white">YOU</div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-col gap-3">
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-sky-300 tracking-wider">Swimmer Name</label>
+                        <input id="swimmerNameInput" type="text" maxlength="12" placeholder="YOU"
+                            class="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#061626] border-2 border-[#2b679b] text-white font-bold text-sm focus:outline-none focus:border-[#00e5ff] uppercase">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-sky-300 tracking-wider">Category</label>
+                        <div class="grid grid-cols-2 gap-2 mt-1">
+                            <button id="genderMaleBtn" class="btn-retro py-2 rounded-xl text-xs font-bold text-white">♂ MALE</button>
+                            <button id="genderFemaleBtn" class="btn-retro py-2 rounded-xl text-xs font-bold text-white">♀ FEMALE</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold uppercase text-sky-300 tracking-wider">Suit Colour</label>
+                        <div id="suitColorGrid" class="grid grid-cols-6 gap-2 mt-1"></div>
+                    </div>
                 </div>
             </div>
 
-            <div>
-                <label for="swimmerNameInput" class="block text-[10px] font-bold uppercase text-sky-300 mb-1">Swimmer Name</label>
-                <input id="swimmerNameInput" type="text" maxlength="12" value="YOU" class="w-full bg-[#061423] border-2 border-[#1e4d7a] rounded-xl px-3 py-2.5 text-sm font-bold text-white outline-none focus:border-[#00e5ff] uppercase" />
-            </div>
-
-            <div>
-                <div class="text-[10px] font-bold uppercase text-sky-300 mb-1.5">Gender</div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-gender="male" class="gender-btn btn-retro py-2.5 rounded-xl text-xs font-bold text-white">🏊‍♂️ Male</button>
-                    <button type="button" data-gender="female" class="gender-btn btn-retro py-2.5 rounded-xl text-xs font-bold text-white">🏊‍♀️ Female</button>
-                </div>
-            </div>
-
-            <div>
-                <div class="text-[10px] font-bold uppercase text-sky-300 mb-1.5">Costume Colour</div>
-                <div id="suitColorSwatches" class="flex flex-wrap gap-2 justify-center"></div>
-            </div>
-
-            <button id="startCareerBtn" class="btn-accent py-3.5 rounded-xl pixel-font text-xs mt-1">
+            <button id="saveProfileBtn" class="btn-accent py-3.5 rounded-2xl pixel-font text-xs sm:text-sm w-full mt-1">
                 ENTER CAREER →
             </button>
         </div>
-    </div>
+    </section>
 
-    <!-- ==================== MENU SCREEN ==================== -->
-    <div id="menuScreen" class="hidden w-full h-full flex flex-col bg-[radial-gradient(circle_at_top,#0f3b66_0%,#061423_75%)] p-3 sm:p-5 overflow-hidden">
-        <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-2 pb-3 border-b border-sky-900/80">
-            <div>
-                <div class="pixel-font text-sm sm:text-base text-white">SWIMMING <span class="text-[#00e5ff]">RIVALS</span></div>
-                <div id="eventLabel" class="text-xs text-sky-300 font-semibold mt-0.5">50m Freestyle</div>
+    <!-- ==================== 3. CAREER / LAYERED EVENT MENU ==================== -->
+    <section id="menuScreen" class="hidden w-full h-full flex flex-col p-3 sm:p-4 bg-gradient-to-b from-[#061626] to-[#081f36]">
+        <!-- Top Header -->
+        <header class="max-w-4xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1e4d7a]">
+            <div class="flex items-center gap-2.5">
+                <div id="menuAvatar" class="w-9 h-9 rounded-full border-2 border-[#00e5ff] flex items-center justify-center text-base font-black text-slate-950">Y</div>
+                <div>
+                    <div id="menuSwimmerName" class="pixel-font text-[10px] sm:text-xs text-white">YOU</div>
+                    <div id="eventLabel" class="text-[11px] font-semibold text-[#00e5ff]">Select Event Type</div>
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button id="howToPlayBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#00e5ff]">? HOW TO PLAY</button>
-                <button id="achievementsBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#ffd166]">🏆 STATS</button>
-                <button id="editSwimmerBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white">👤 SWIMMER</button>
-                <button id="soundToggleBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white">🔊 SFX ON</button>
-                <button id="exitGameBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-[#ef476f]">✕ EXIT</button>
-                <button id="fullscreenBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white hidden sm:inline-flex">⛶</button>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="howToPlayBtn" class="btn-retro px-2.5 py-2 rounded-xl text-[10px] font-bold text-sky-200">? HOW TO PLAY</button>
+                <button id="openAchBtn" class="btn-retro px-2.5 py-2 rounded-xl text-[10px] font-bold text-[#ffd166]">🏆 STATS</button>
+                <button id="editSwimmerBtn" class="btn-retro px-2.5 py-2 rounded-xl text-[10px] font-bold text-white">⚙</button>
+                <button id="exitGameBtn" class="btn-retro px-2.5 py-2 rounded-xl text-[10px] font-bold text-rose-400">✕ EXIT</button>
+            </div>
+        </header>
+
+        <!-- Layered Content Area -->
+        <div class="max-w-4xl w-full mx-auto flex-1 menu-scroll overflow-y-auto py-3 flex flex-col gap-3">
+            <!-- Step Breadcrumb & Back Button -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+                    <span id="stepCrumb1" class="px-2 py-1 rounded bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/50">1. Stroke</span>
+                    <span class="text-sky-600">›</span>
+                    <span id="stepCrumb2" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400">2. Distance</span>
+                    <span class="text-sky-600">›</span>
+                    <span id="stepCrumb3" class="px-2 py-1 rounded bg-slate-800/80 text-slate-400">3. Level &amp; Rival</span>
+                </div>
+                <button id="menuStepBackBtn" class="hidden btn-retro px-3 py-1.5 rounded-lg text-[10px] font-bold text-white">← BACK</button>
+            </div>
+
+            <!-- Layer 1: Stroke Selection -->
+            <div id="menuStep1" class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-4 flex flex-col gap-3">
+                <div class="text-center">
+                    <div class="pixel-font text-xs sm:text-sm text-[#00e5ff]">CHOOSE YOUR STROKE</div>
+                    <p class="text-[11px] text-sky-300 mt-1">Select an event type to view distances.</p>
+                </div>
+                <div id="strokeButtons" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Layer 2: Distance Selection -->
+            <div id="menuStep2" class="hidden bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-4 flex flex-col gap-3">
+                <div class="text-center">
+                    <div id="step2Title" class="pixel-font text-xs sm:text-sm text-[#00e5ff]">FREESTYLE DISTANCES</div>
+                    <p class="text-[11px] text-sky-300 mt-1">Pick a race distance to see your rivals.</p>
+                </div>
+                <div id="distButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Layer 3: Tier & Rival Selection -->
+            <div id="menuStep3" class="hidden flex flex-col gap-3">
+                <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] uppercase font-bold text-sky-300">Competition Tier</span>
+                            <span id="wrBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/40">WR: 19.90s</span>
+                            <span id="pbBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/40">PB: --</span>
+                        </div>
+                        <span id="tierProgressText" class="text-[10px] font-bold text-[#06d6a0]">0/5 BEATEN</span>
+                    </div>
+                    <div id="tierButtons" class="grid grid-cols-4 gap-1.5"></div>
+                    <div id="rivalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+                </div>
+
+                <button id="enterPoolBtn" class="btn-accent py-3.5 rounded-xl pixel-font text-xs sm:text-sm tracking-wide shadow-xl">
+                    ENTER POOL →
+                </button>
             </div>
         </div>
+    </section>
+
+    <!-- ==================== 4. ACHIEVEMENTS & RECORDS SCREEN ==================== -->
+    <section id="achievementsScreen" class="hidden w-full h-full flex flex-col p-3 sm:p-4 bg-gradient-to-b from-[#061626] to-[#081f36]">
+        <header class="max-w-4xl w-full mx-auto flex items-center justify-between pb-2 border-b border-[#1e4d7a]">
+            <h2 class="pixel-font text-xs sm:text-sm text-[#ffd166]">🏆 ACHIEVEMENTS &amp; RECORDS</h2>
+            <button id="closeAchBtn" class="btn-retro px-3 py-1.5 rounded-xl text-[10px] font-bold text-white">← BACK</button>
+        </header>
 
         <div class="max-w-4xl w-full mx-auto flex-1 menu-scroll overflow-y-auto py-3 flex flex-col gap-3">
-            <!-- Stroke & Distance -->
-            <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] uppercase font-bold text-sky-300">Event Selection</span>
-                    <div class="flex items-center gap-2">
-                        <span id="wrBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/40">WR: 19.90s</span>
-                        <span id="pbBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/40">PB: --</span>
+            <!-- Overall Totals Strip -->
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-[#0b2239]/90 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
+                    <div class="text-[9px] uppercase font-bold text-sky-300">Total Medals</div>
+                    <div id="achTotalMedals" class="pixel-font text-xs sm:text-sm text-[#ffd166] mt-1">0</div>
+                </div>
+                <div class="bg-[#0b2239]/90 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
+                    <div class="text-[9px] uppercase font-bold text-sky-300">Rivals Beaten</div>
+                    <div id="achTotalBeaten" class="pixel-font text-xs sm:text-sm text-[#06d6a0] mt-1">0</div>
+                </div>
+                <div class="bg-[#0b2239]/90 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
+                    <div class="text-[9px] uppercase font-bold text-sky-300">PBs Set</div>
+                    <div id="achTotalPbs" class="pixel-font text-xs sm:text-sm text-[#00e5ff] mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Level Tabs -->
+            <div id="achTierTabs" class="grid grid-cols-4 gap-2"></div>
+
+            <!-- Event Filters -->
+            <div class="bg-[#0b2239]/80 border border-[#1e4d7a] rounded-2xl p-2.5 flex flex-col gap-2">
+                <div id="achStrokeBtns" class="grid grid-cols-5 gap-1.5"></div>
+                <div id="achDistBtns" class="grid grid-cols-4 gap-1.5"></div>
+            </div>
+
+            <!-- Detailed Event Breakdown Card -->
+            <div class="bg-[#0b2239]/90 border border-[#1e4d7a] rounded-2xl p-3.5 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div id="achDetailTitle" class="pixel-font text-xs sm:text-sm text-white">🏊 50m FREESTYLE</div>
+                        <div id="achDetailTier" class="text-[11px] font-bold text-[#06d6a0] mt-0.5">Club Level</div>
+                    </div>
+                    <div class="flex items-center gap-3 text-right">
+                        <div>
+                            <div class="text-[9px] uppercase text-sky-300 font-bold">Your PB</div>
+                            <div id="achDetailPb" class="pixel-font text-xs text-[#00e5ff]">--</div>
+                        </div>
+                        <div>
+                            <div class="text-[9px] uppercase text-sky-300 font-bold">WR</div>
+                            <div id="achDetailWr" class="pixel-font text-xs text-[#ffd166]">--</div>
+                        </div>
                     </div>
                 </div>
-                <div id="strokeButtons" class="grid grid-cols-5 gap-1.5"></div>
-                <div id="distButtons" class="grid grid-cols-4 gap-1.5"></div>
-            </div>
 
-            <!-- Tier & Rival Selection -->
-            <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] uppercase font-bold text-sky-300">Competition Tier</span>
-                    <span id="tierProgressText" class="text-[10px] font-bold text-[#06d6a0]">0/5 BEATEN</span>
+                <!-- Medals Row -->
+                <div class="grid grid-cols-3 gap-2">
+                    <div id="achMedalBronze" class="rounded-xl p-2 text-center border border-slate-700 bg-slate-900/60">
+                        <div class="text-xl">🥉</div>
+                        <div class="text-[9px] font-bold text-slate-300">BRONZE</div>
+                    </div>
+                    <div id="achMedalSilver" class="rounded-xl p-2 text-center border border-slate-700 bg-slate-900/60">
+                        <div class="text-xl">🥈</div>
+                        <div class="text-[9px] font-bold text-slate-300">SILVER</div>
+                    </div>
+                    <div id="achMedalGold" class="rounded-xl p-2 text-center border border-slate-700 bg-slate-900/60">
+                        <div class="text-xl">🥇</div>
+                        <div class="text-[9px] font-bold text-slate-300">GOLD</div>
+                    </div>
                 </div>
-                <div id="tierButtons" class="grid grid-cols-4 gap-1.5"></div>
-                <div id="rivalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
-            </div>
 
-            <button id="enterPoolBtn" class="btn-accent py-3.5 rounded-xl pixel-font text-xs sm:text-sm tracking-wide shadow-xl mt-1">
-                ENTER POOL →
-            </button>
-        </div>
-    </div>
-
-    <!-- ==================== HOW TO PLAY MODAL ==================== -->
-    <div id="howToPlayModal" class="hidden fixed inset-0 z-50 bg-[#04111d]/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-lg bg-[#0b2239] border-2 border-[#00e5ff] rounded-2xl p-5 shadow-2xl flex flex-col gap-3">
-            <div class="flex items-center justify-between border-b border-sky-900 pb-2">
-                <div class="pixel-font text-xs sm:text-sm text-[#00e5ff]">HOW TO PLAY</div>
-                <button id="closeHowToPlayBtn" class="btn-retro px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">✕</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-sky-100 leading-relaxed">
-                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
-                    <div class="font-bold text-[#06d6a0] mb-1">1. Dive / Push-Off</div>
-                    Tap <span class="font-bold text-white">DIVE / TURN</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">W</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">↑</kbd>) right when <span class="text-[#06d6a0] font-bold">GO!</span> flashes for a fast start.
-                </div>
-                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
-                    <div class="font-bold text-[#ffd166] mb-1">2. Swim on Rhythm</div>
-                    Tap <span class="font-bold text-white">STROKE</span> (or <kbd class="px-1 bg-slate-800 rounded text-[10px]">Space</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">A</kbd>/<kbd class="px-1 bg-slate-800 rounded text-[10px]">D</kbd>) when the bar hits <span class="text-[#06d6a0] font-bold">PERFECT</span>. Chaining perfects speeds up the cadence!
-                </div>
-                <div class="bg-[#061423]/85 border border-sky-900/80 rounded-xl p-3">
-                    <div class="font-bold text-[#38bdf8] mb-1">3. Wall Turns</div>
-                    At the wall, the button glows <span class="text-[#ffd166] font-bold">amber</span> then <span class="text-[#06d6a0] font-bold">green</span>. Hit it on green for a <span class="font-bold text-white">PERFECT TURN</span>!
-                </div>
-            </div>
-            <button id="howToPlayGotItBtn" class="btn-accent py-2.5 rounded-xl pixel-font text-[10px] sm:text-xs">GOT IT!</button>
-        </div>
-    </div>
-
-    <!-- ==================== EXIT GAME SCREEN ==================== -->
-    <div id="exitScreen" class="hidden w-full h-full flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,#0f3b66_0%,#061423_75%)]">
-        <div class="w-full max-w-md bg-[#0b2239]/95 border-2 border-[#1e4d7a] rounded-2xl p-6 shadow-2xl text-center flex flex-col gap-4">
-            <div class="text-5xl">🏊</div>
-            <div class="pixel-font text-base sm:text-lg text-[#00e5ff]">THANKS FOR PLAYING!</div>
-            <p class="text-xs text-sky-200 leading-relaxed">
-                Your progress, medals, and Personal Bests are saved automatically. You can close this tab or jump back into the pool anytime.
-            </p>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-                <button id="exitBackToTitleBtn" class="btn-retro py-3 rounded-xl pixel-font text-[10px] text-white">TITLE SCREEN</button>
-                <button id="exitResumeBtn" class="btn-accent py-3 rounded-xl pixel-font text-[10px]">BACK TO CAREER</button>
+                <!-- Rivals List -->
+                <div id="achRivalsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- ==================== ACHIEVEMENTS & RECORDS SCREEN ==================== -->
-    <div id="achievementsScreen" class="hidden w-full h-full flex flex-col bg-[radial-gradient(circle_at_top,#0f3b66_0%,#061423_75%)] p-3 sm:p-5 overflow-hidden">
-        <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-2 pb-3 border-b border-sky-900/80">
-            <div>
-                <div class="pixel-font text-sm sm:text-base text-[#ffd166]">ACHIEVEMENTS &amp; RECORDS</div>
-                <div id="achSwimmerLabel" class="text-xs text-sky-300 font-semibold mt-0.5">Track your medals &amp; Personal Bests</div>
-            </div>
-            <button id="achBackBtn" class="btn-retro px-3 py-1.5 rounded-lg text-[10px] font-bold text-white">← MENU</button>
-        </div>
-
-        <div class="max-w-4xl w-full mx-auto flex-1 menu-scroll overflow-y-auto py-3 flex flex-col gap-3">
-            <!-- Summary Counters -->
-            <div class="grid grid-cols-3 gap-2">
-                <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
-                    <div class="text-[9px] uppercase font-bold text-sky-300">Medals Won</div>
-                    <div id="achTotalMedals" class="pixel-font text-xs sm:text-sm text-[#ffd166] mt-1">0/12</div>
-                </div>
-                <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
-                    <div class="text-[9px] uppercase font-bold text-sky-300">Rivals Beaten</div>
-                    <div id="achTotalRivals" class="pixel-font text-xs sm:text-sm text-[#06d6a0] mt-1">0/20</div>
-                </div>
-                <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-xl p-2.5 text-center">
-                    <div class="text-[9px] uppercase font-bold text-sky-300">PBs Set</div>
-                    <div id="achTotalPbs" class="pixel-font text-xs sm:text-sm text-[#00e5ff] mt-1">0/18</div>
-                </div>
-            </div>
-
-            <!-- Medals by Level -->
-            <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2">
-                <div class="text-[10px] uppercase font-bold text-sky-300">Medals by Level</div>
-                <div id="achMedalsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            </div>
-
-            <!-- Personal Bests by Event -->
-            <div class="bg-[#0b2239]/85 border border-[#1e4d7a] rounded-2xl p-3 flex flex-col gap-2">
-                <div class="text-[10px] uppercase font-bold text-sky-300">Personal Bests (25m SCM)</div>
-                <div id="achPbGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== RACE SCREEN ==================== -->
-    <div id="raceScreen" class="hidden fixed inset-0 w-screen h-screen overflow-hidden bg-[#061423]">
-        <canvas id="poolCanvas"></canvas>
-
-        <!-- Top HUD Bar -->
-        <div class="fixed top-2 left-2 right-2 z-20 flex items-center justify-between gap-2 pointer-events-none">
-            <div class="flex items-center gap-2 pointer-events-auto">
-                <button id="backToMenuBtn" class="btn-retro w-9 h-9 rounded-lg flex items-center justify-center text-white text-sm font-bold" title="Back to Menu">⌂</button>
-                <div class="bg-[#061423]/85 border border-[#1e4d7a] rounded-lg px-3 py-1 backdrop-blur-sm">
-                    <div id="hudEvent" class="pixel-font text-[10px] text-[#00e5ff]">50m FREE</div>
-                    <div id="hudRival" class="text-[10px] text-sky-200 font-semibold">vs LEO (Club)</div>
-                </div>
-            </div>
+    <!-- ==================== 5. RACE SCREEN ==================== -->
+    <section id="raceScreen" class="hidden w-full h-full flex flex-col bg-[#04101d] relative overflow-hidden">
+        <!-- Top Race HUD -->
+        <div class="flex items-center justify-between px-3 py-2 bg-[#061626] border-b border-[#1e4d7a] z-10">
             <div class="flex items-center gap-2">
-                <div class="bg-[#061423]/85 border border-[#1e4d7a] rounded-lg px-3 py-1.5 text-center backdrop-blur-sm">
-                    <div class="text-[9px] uppercase text-sky-400 font-bold">Time</div>
-                    <div id="hudTimer" class="pixel-font text-xs sm:text-sm text-white">0.00</div>
+                <button id="quitRaceBtn" class="btn-retro px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white">✕</button>
+                <div>
+                    <div id="hudEventTitle" class="pixel-font text-[10px] text-[#00e5ff]">50m FREESTYLE</div>
+                    <div id="hudMatchup" class="text-[10px] text-sky-300 font-semibold">YOU vs. RIVAL</div>
                 </div>
-                <div class="bg-[#061423]/85 border border-[#1e4d7a] rounded-lg px-3 py-1.5 text-center backdrop-blur-sm hidden sm:block">
-                    <div class="text-[9px] uppercase text-sky-400 font-bold">Lap</div>
-                    <div id="hudLap" class="pixel-font text-xs text-[#ffd166]">1/2</div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="text-center">
+                    <div class="text-[9px] uppercase text-sky-400 font-bold">Time</div>
+                    <div id="hudTimer" class="pixel-font text-xs sm:text-sm text-white">0.00s</div>
+                </div>
+                <div class="text-center hidden sm:block">
+                    <div class="text-[9px] uppercase text-sky-400 font-bold">Dist</div>
+                    <div id="hudDist" class="pixel-font text-xs text-[#ffd166]">0 / 50m</div>
+                </div>
+                <div class="w-20 sm:w-28">
+                    <div class="text-[9px] uppercase text-sky-400 font-bold flex justify-between">
+                        <span>Stamina</span>
+                        <span id="hudStrokeCue" class="text-[#06d6a0]">FREE</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-600 mt-0.5">
+                        <div id="staminaFill" class="h-full bg-gradient-to-r from-[#06d6a0] to-[#00e5ff]" style="width:100%"></div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Center Status Toast (READY / SET / GO / TURN / TIMING) -->
-        <div id="centerToast" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none text-center">
-            <div id="centerToastText" class="pixel-font text-2xl sm:text-4xl text-[#ffd166] drop-shadow-[0_4px_0_#000]">READY</div>
+        <!-- Pool Canvas Container -->
+        <div class="flex-1 relative w-full overflow-hidden">
+            <canvas id="poolCanvas" class="block w-full h-full"></canvas>
+
+            <!-- Center Banner Feedback -->
+            <div id="centerBanner" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div id="bannerText" class="pixel-font text-2xl sm:text-4xl text-[#ffd166] drop-shadow-[0_4px_0_#000] transition-opacity duration-200 opacity-0"></div>
+            </div>
+
+            <!-- Let's Race Overlay -->
+            <div id="letsRaceOverlay" class="absolute inset-0 bg-[#04101d]/70 backdrop-blur-[2px] flex flex-col items-center justify-center gap-4 z-20">
+                <div id="preRaceInfo" class="text-center px-4">
+                    <div class="pixel-font text-sm sm:text-lg text-[#00e5ff]">READY ON THE BLOCKS</div>
+                    <div id="preRaceSub" class="text-xs sm:text-sm text-sky-200 mt-1">50m Freestyle • Club Level</div>
+                </div>
+                <button id="letsRaceBtn" class="btn-accent px-10 py-5 rounded-2xl pixel-font text-sm sm:text-lg tracking-wider shadow-2xl">
+                    LET'S RACE!
+                </button>
+            </div>
         </div>
 
-        <!-- Pre-race "LET'S RACE!" Overlay -->
-        <div id="letsRaceOverlay" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-[#04111d]/45 backdrop-blur-[2px]">
-            <button id="letsRaceBtn" class="btn-accent px-10 py-5 rounded-2xl pixel-font text-base sm:text-xl tracking-wide shadow-[0_12px_30px_rgba(0,0,0,0.6)] animate-bounce">
-                LET'S RACE!
-            </button>
-        </div>
-
-        <!-- Floating Feedback Badge -->
-        <div id="feedbackPill" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none pixel-font text-[10px] sm:text-xs px-3 py-1 rounded-full border-2 bg-[#061423]/90"></div>
-
-        <!-- Bottom Controls & Rhythm Bar Overlay -->
-        <div class="fixed bottom-2 left-2 right-2 z-20 flex flex-col gap-2 max-w-2xl mx-auto">
-            <!-- Stamina Bar + Rhythm Bar -->
-            <div class="bg-[#061423]/85 border border-[#1e4d7a] rounded-xl p-2 backdrop-blur-sm flex flex-col gap-1.5">
-                <div class="flex items-center justify-between text-[9px] uppercase font-bold tracking-wider">
-                    <span class="text-sky-300">Stamina</span>
-                    <span id="cadenceLabel" class="text-[#00e5ff]">Cadence: 1.0x</span>
-                </div>
-                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-sky-900">
-                    <div id="staminaFill" class="h-full bg-gradient-to-r from-[#06d6a0] to-[#00e5ff] transition-all duration-100" style="width:100%;"></div>
-                </div>
-
-                <!-- 3-Zone Rhythm Timing Bar (OK / GOOD / PERFECT) -->
-                <div class="relative w-full h-7 rounded-lg overflow-hidden border-2 border-[#1e4d7a] bg-[#0b2239] flex">
-                    <!-- OK outer left -->
-                    <div class="h-full flex-1 bg-[#ef476f]/45 flex items-center justify-start pl-2 text-[8px] font-bold text-rose-100">OK</div>
-                    <!-- GOOD left -->
-                    <div class="h-full w-[16%] bg-[#ffd166]/60 flex items-center justify-center text-[8px] font-bold text-amber-950">GOOD</div>
-                    <!-- PERFECT center -->
-                    <div class="h-full w-[16%] bg-[#06d6a0]/85 flex items-center justify-center text-[8px] font-black text-emerald-950 border-x-2 border-white/60">PERFECT</div>
-                    <!-- GOOD right -->
-                    <div class="h-full w-[16%] bg-[#ffd166]/60 flex items-center justify-center text-[8px] font-bold text-amber-950">GOOD</div>
-                    <!-- OK outer right -->
-                    <div class="h-full flex-1 bg-[#ef476f]/45 flex items-center justify-end pr-2 text-[8px] font-bold text-rose-100">OK</div>
-
+        <!-- Bottom Rhythm & Action Controls -->
+        <div class="px-3 py-2.5 bg-[#061626] border-t border-[#1e4d7a] flex flex-col gap-2 z-10">
+            <!-- Timing Bar -->
+            <div class="w-full max-w-2xl mx-auto flex flex-col gap-1">
+                <div class="relative w-full h-5 rounded-full bg-slate-900 border-2 border-[#1e4d7a] overflow-hidden">
+                    <!-- OK Zone -->
+                    <div class="absolute inset-y-0 left-[15%] right-[15%] bg-sky-500/20"></div>
+                    <!-- GOOD Zone -->
+                    <div class="absolute inset-y-0 left-[29%] right-[29%] bg-[#06d6a0]/35"></div>
+                    <!-- PERFECT Zone -->
+                    <div class="absolute inset-y-0 left-[42.2%] right-[42.2%] bg-[#ffd166]/80"></div>
+                    <!-- Center Marker -->
+                    <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-white"></div>
                     <!-- Moving Cursor -->
-                    <div id="rhythmCursor" class="absolute top-0 bottom-0 w-2 bg-white shadow-[0_0_10px_#fff] rounded-sm -translate-x-1/2" style="left: 50%;"></div>
+                    <div id="rhythmCursor" class="absolute inset-y-0 w-3 bg-white rounded-full shadow-[0_0_10px_#fff] -translate-x-1/2" style="left:50%"></div>
                 </div>
             </div>
 
             <!-- Action Buttons -->
-            <div class="grid grid-cols-2 gap-2">
-                <button id="strokeBtn" class="btn-retro py-3.5 sm:py-4 rounded-xl pixel-font text-xs sm:text-sm text-white">
-                    STROKE
+            <div class="w-full max-w-2xl mx-auto grid grid-cols-3 gap-2">
+                <button id="strokeBtn" class="col-span-2 btn-accent py-3.5 sm:py-4 rounded-xl pixel-font text-xs sm:text-sm tracking-wider">
+                    SWIM (SPACE)
                 </button>
-                <button id="actionBtn" class="btn-accent py-3.5 sm:py-4 rounded-xl pixel-font text-xs sm:text-sm">
-                    DIVE / TURN
+                <button id="actionBtn" class="btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs">
+                    DIVE! (↑)
                 </button>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- ==================== RESULTS MODAL ==================== -->
-    <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-[#04111d]/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#0b2239] border-2 border-[#00e5ff] rounded-2xl p-5 shadow-2xl text-center flex flex-col gap-3">
-            <div id="resBadge" class="pixel-font text-lg sm:text-xl text-[#06d6a0]">VICTORY!</div>
-            <div id="resSubtitle" class="text-xs text-sky-200">You defeated LEO!</div>
+    <!-- ==================== 6. RESULTS MODAL ==================== -->
+    <div id="resultsModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#0b2239] border-2 border-[#00e5ff] rounded-3xl p-5 text-center flex flex-col gap-3 shadow-2xl">
+            <div id="resHeadline" class="pixel-font text-lg text-[#06d6a0]">YOU WIN!</div>
+            <div id="resMedalBadge" class="hidden text-sm font-black px-3 py-1 rounded-full mx-auto bg-[#ffd166]/20 text-[#ffd166] border border-[#ffd166]/50"></div>
 
-            <div class="grid grid-cols-2 gap-2 bg-[#061423] border border-sky-900 rounded-xl p-3">
-                <div>
-                    <div class="text-[10px] text-sky-400 uppercase font-bold">Your Time</div>
-                    <div id="resPlayerTime" class="pixel-font text-sm text-white mt-1">24.50s</div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-[#061626] rounded-2xl p-3 border border-[#1e4d7a]">
+                    <div class="text-[10px] font-bold text-sky-300 uppercase">Your Time</div>
+                    <div id="resPlayerTime" class="pixel-font text-sm text-white mt-1">0.00s</div>
                 </div>
-                <div>
-                    <div class="text-[10px] text-sky-400 uppercase font-bold">Rival Time</div>
-                    <div id="resRivalTime" class="pixel-font text-sm text-[#ffd166] mt-1">25.10s</div>
+                <div class="bg-[#061626] rounded-2xl p-3 border border-[#1e4d7a]">
+                    <div class="text-[10px] font-bold text-sky-300 uppercase">Rival Time</div>
+                    <div id="resRivalTime" class="pixel-font text-sm text-[#ffd166] mt-1">0.00s</div>
                 </div>
             </div>
 
-            <div id="resUnlockMsg" class="hidden text-xs font-bold text-[#ffd166] bg-[#ffd166]/10 border border-[#ffd166]/40 rounded-lg py-2 px-3"></div>
-            <div id="resWrNote" class="text-[10px] text-sky-300/80">WR Reference: 19.90s</div>
+            <div id="resWrNote" class="text-[11px] text-sky-300 font-semibold"></div>
+            <div id="resPbNote" class="hidden text-xs font-black text-[#00e5ff]">★ NEW PERSONAL BEST!</div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="grid grid-cols-2 gap-2 mt-1">
                 <button id="resMenuBtn" class="btn-retro py-3 rounded-xl pixel-font text-[10px] text-white">MENU</button>
                 <button id="resRetryBtn" class="btn-accent py-3 rounded-xl pixel-font text-[10px]">RACE AGAIN</button>
             </div>
         </div>
     </div>
 
-    <script>
-    // ==================== GLOBAL ERROR GUARD ====================
-    window.addEventListener('error', (ev) => {
-        const b = document.getElementById('previewErrorBanner');
-        if (b) {
-            b.textContent = 'PREVIEW ERROR: ' + (ev.message || 'Unknown script error');
-            b.classList.remove('hidden');
-        }
-    });
+    <!-- ==================== 7. HOW TO PLAY MODAL ==================== -->
+    <div id="howToPlayModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#0b2239] border-2 border-[#00e5ff] rounded-3xl p-5 flex flex-col gap-3 shadow-2xl">
+            <h3 class="pixel-font text-sm text-[#00e5ff] text-center">HOW TO PLAY</h3>
+            <ul class="text-xs sm:text-sm text-sky-100 space-y-2 list-disc list-inside">
+                <li><strong>Start:</strong> Hit <span class="text-[#06d6a0] font-bold">DIVE!</span> (or <span class="text-[#06d6a0] font-bold">PUSH OFF!</span> in Backstroke) right as <strong>GO!</strong> flashes.</li>
+                <li><strong>Swim Rhythm:</strong> Tap <span class="text-[#00e5ff] font-bold">SWIM</span> (or Spacebar) when the white cursor hits the <span class="text-[#ffd166] font-bold">gold center zone</span> for maximum speed.</li>
+                <li><strong>Turns:</strong> On 50m+ races, watch the right button turn from <span class="text-amber-400 font-bold">amber</span> to <span class="text-emerald-400 font-bold">green</span> at the wall and tap <span class="text-emerald-400 font-bold">TURN!</span> (or Up Arrow).</li>
+                <li><strong>Medals &amp; Progression:</strong> Beat rivals sequentially per stroke and distance. Beat 3rd place for 🥉 Bronze, 2nd for 🥈 Silver, and 1st for 🥇 Gold!</li>
+            </ul>
+            <button id="closeHowToPlayBtn" class="btn-accent py-2.5 rounded-xl pixel-font text-[10px] mt-1">GOT IT!</button>
+        </div>
+    </div>
 
-    // ==================== CONSTANTS & WORLD RECORDS (25m SCM) ====================
-    const STORAGE_KEY = 'swimming_rivals_v2_save';
+    <!-- ==================== 8. EXIT SCREEN ==================== -->
+    <section id="exitScreen" class="hidden w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-b from-[#04101d] to-[#081f36] text-center gap-4">
+        <div class="text-5xl">🏊‍♂️</div>
+        <h2 class="pixel-font text-base sm:text-xl text-[#00e5ff]">THANKS FOR SWIMMING!</h2>
+        <p class="text-sm text-sky-200 max-w-sm">Your progress, medals, and personal bests are saved automatically on this device.</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-2">
+            <button id="exitBackToMenuBtn" class="btn-accent px-6 py-3 rounded-xl pixel-font text-[10px]">RETURN TO CAREER</button>
+            <button id="exitToTitleBtn" class="btn-retro px-6 py-3 rounded-xl pixel-font text-[10px] text-white">TITLE SCREEN</button>
+        </div>
+    </section>
+
+<script>
+(() => {
+    // ==================== AUDIO (WEB AUDIO SYNTH) ====================
+    let audioCtx = null;
+    function ensureAudio() {
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.05) {
+        try {
+            ensureAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+    }
+
+    // ==================== GAME DATA & CONSTANTS ====================
+    const SUIT_COLORS = [
+        '#00e5ff', '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#a855f7',
+        '#ec4899', '#14b8a6', '#f97316', '#84cc16', '#e2e8f0', '#6366f1'
+    ];
 
     const STROKES = [
-        { id: 'free', name: 'Freestyle', short: 'FREE', icon: '🏊' },
-        { id: 'back', name: 'Backstroke', short: 'BACK', icon: '🔄' },
+        { id: 'free',   name: 'Freestyle',    short: 'FREE',   icon: '🏊' },
+        { id: 'back',   name: 'Backstroke',   short: 'BACK',   icon: '🙃' },
         { id: 'breast', name: 'Breaststroke', short: 'BREAST', icon: '🐸' },
-        { id: 'fly', name: 'Butterfly', short: 'FLY', icon: '🦋' },
-        { id: 'im', name: 'Medley (IM)', short: 'IM', icon: '🏅' }
+        { id: 'fly',    name: 'Butterfly',    short: 'FLY',    icon: '🦋' },
+        { id: 'im',     name: 'Medley (IM)',  short: 'IM',     icon: '🏅' }
     ];
 
     const DISTANCES = [25, 50, 100, 200];
 
-    // Real-world inspired 25m Short Course (SCM) World Records (seconds)
-    const WORLD_RECORDS_SCM = {
-        free:   { 25: 9.85,  50: 19.90, 100: 44.84, 200: 98.61  },
-        back:   { 25: 10.75, 50: 22.11, 100: 48.33, 200: 105.12 },
-        breast: { 25: 12.10, 50: 24.95, 100: 55.28, 200: 120.16 },
-        fly:    { 25: 10.35, 50: 21.32, 100: 47.71, 200: 106.85 },
-        im:     { 100: 49.28, 200: 108.88 }
+    // 25m Short Course Meters (SCM) World Record baseline times (seconds)
+    const WORLD_RECORDS = {
+        free_25: 9.60,   free_50: 19.90,  free_100: 44.84,  free_200: 98.61,
+        back_25: 10.60,  back_50: 22.11,  back_100: 48.33,  back_200: 105.12,
+        breast_25: 12.10, breast_50: 24.95, breast_100: 55.28, breast_200: 120.16,
+        fly_25: 10.40,   fly_50: 21.32,   fly_100: 47.71,   fly_200: 106.85,
+        im_100: 49.28,   im_200: 108.88
     };
 
     const TIERS = [
         {
-            id: 'club', name: 'Club', color: '#4ade80',
+            id: 'club', name: 'CLUB', color: '#06d6a0',
             rivals: [
-                { name: 'LEO', style: 'Sprinter', suit: '#f97316', factor: 1.44 },
-                { name: 'MIA', style: 'Metronome', suit: '#ec4899', factor: 1.39 },
-                { name: 'SAM', style: 'Closer', suit: '#eab308', factor: 1.35 },
-                { name: 'ZOE', style: 'Technician', suit: '#a855f7', factor: 1.31 },
-                { name: 'BEN', style: 'Powerhouse', suit: '#ef4444', factor: 1.27 }
+                { name: 'SAM',   style: 'Steady',   suit: '#38bdf8', factor: 1.48 },
+                { name: 'MAYA',  style: 'Sprinter', suit: '#f472b6', factor: 1.42 },
+                { name: 'LEO',   style: 'Closer',   suit: '#fbbf24', factor: 1.36 },
+                { name: 'CHLOE', style: 'Steady',   suit: '#34d399', factor: 1.30 },
+                { name: 'JAKE',  style: 'Sprinter', suit: '#a78bfa', factor: 1.25 }
             ]
         },
         {
-            id: 'county', name: 'County', color: '#38bdf8',
+            id: 'county', name: 'COUNTY', color: '#38bdf8',
             rivals: [
-                { name: 'MAYA', style: 'Sprinter', suit: '#06b6d4', factor: 1.23 },
-                { name: 'FINN', style: 'Closer', suit: '#10b981', factor: 1.20 },
-                { name: 'TESS', style: 'Metronome', suit: '#f43f5e', factor: 1.17 },
-                { name: 'OWEN', style: 'Technician', suit: '#f59e0b', factor: 1.14 },
-                { name: 'RUBY', style: 'Powerhouse', suit: '#d946ef', factor: 1.11 }
+                { name: 'OLIVIA', style: 'Steady',   suit: '#60a5fa', factor: 1.22 },
+                { name: 'NOAH',   style: 'Closer',   suit: '#fb923c', factor: 1.19 },
+                { name: 'EMMA',   style: 'Sprinter', suit: '#e879f9', factor: 1.16 },
+                { name: 'LIAM',   style: 'Steady',   suit: '#2dd4bf', factor: 1.13 },
+                { name: 'ZOE',    style: 'Closer',   suit: '#facc15', factor: 1.10 }
             ]
         },
         {
-            id: 'regional', name: 'Regional', color: '#c084fc',
+            id: 'regional', name: 'REGIONAL', color: '#a855f7',
             rivals: [
-                { name: 'KAI', style: 'Sprinter', suit: '#8b5cf6', factor: 1.09 },
-                { name: 'IRIS', style: 'Metronome', suit: '#14b8a6', factor: 1.07 },
-                { name: 'JUDE', style: 'Closer', suit: '#fb923c', factor: 1.05 },
-                { name: 'NOVA', style: 'Technician', suit: '#e879f9', factor: 1.04 },
-                { name: 'AXEL', style: 'Powerhouse', suit: '#f43f5e', factor: 1.025 }
+                { name: 'ETHAN',  style: 'Sprinter', suit: '#c084fc', factor: 1.09 },
+                { name: 'SOPHIA', style: 'Steady',   suit: '#fb7185', factor: 1.075 },
+                { name: 'LUCAS',  style: 'Closer',   suit: '#4ade80', factor: 1.06 },
+                { name: 'MIA',    style: 'Sprinter', suit: '#38bdf8', factor: 1.045 },
+                { name: 'DYLAN',  style: 'Steady',   suit: '#f59e0b', factor: 1.035 }
             ]
         },
         {
-            id: 'national', name: 'National', color: '#ffd166',
+            id: 'national', name: 'NATIONAL', color: '#ffd166',
             rivals: [
-                { name: 'SORA', style: 'Sprinter', suit: '#fde047', factor: 1.018 },
-                { name: 'REX', style: 'Closer', suit: '#fb7185', factor: 1.012 },
-                { name: 'LYRA', style: 'Metronome', suit: '#67e8f9', factor: 1.007 },
-                { name: 'VEX', style: 'Technician', suit: '#c084fc', factor: 1.003 },
-                { name: 'APEX', style: 'Legend', suit: '#ffffff', factor: 1.000 }
+                { name: 'ARIA',   style: 'Steady',   suit: '#facc15', factor: 1.03 },
+                { name: 'MAX',    style: 'Sprinter', suit: '#ef4444', factor: 1.022 },
+                { name: 'ELENA',  style: 'Closer',   suit: '#00e5ff', factor: 1.015 },
+                { name: 'KAI',    style: 'Steady',   suit: '#10b981', factor: 1.008 },
+                { name: 'VIKTOR', style: 'Champion', suit: '#ffd166', factor: 1.00 }
             ]
         }
     ];
 
-    const SUIT_COLORS = [
-        '#00e5ff', '#38bdf8', '#06d6a0', '#4ade80',
-        '#ffd166', '#f97316', '#ef476f', '#ff5d8f',
-        '#c77dff', '#a78bfa', '#ffffff', '#1e293b'
-    ];
-
-    // ==================== AUDIO ====================
-    let soundOn = true;
-    let audioCtx = null;
-    function ensureAudio() {
-        if (!soundOn) return null;
-        if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        return audioCtx;
-    }
-    function playTone(freq, dur = 0.08, type = 'square', vol = 0.05) {
-        const ac = ensureAudio();
-        if (!ac) return;
-        try {
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, ac.currentTime);
-            gain.gain.setValueAtTime(vol, ac.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start();
-            osc.stop(ac.currentTime + dur);
-        } catch (_) {}
-    }
-
-    // ==================== SAVE STATE ====================
-    function loadSave() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (!parsed.profile) parsed.profile = { name: 'YOU', gender: 'male', suitColor: '#00e5ff' };
-                if (!parsed.beaten) parsed.beaten = {};
-                if (!parsed.pbs) parsed.pbs = {};
-                if (!parsed.ghosts) parsed.ghosts = {};
-                if (!parsed.medals) parsed.medals = { club: { bronze: false, silver: false, gold: false }, county: { bronze: false, silver: false, gold: false }, regional: { bronze: false, silver: false, gold: false }, national: { bronze: false, silver: false, gold: false } };
-                return parsed;
-            }
-        } catch (_) {}
+    // ==================== SAVE DATA ====================
+    const SAVE_KEY = 'swimming_rivals_v3';
+    function defaultSave() {
         return {
-            beaten: {},
-            medals: {
-                club: { bronze: false, silver: false, gold: false },
-                county: { bronze: false, silver: false, gold: false },
-                regional: { bronze: false, silver: false, gold: false },
-                national: { bronze: false, silver: false, gold: false }
-            },
+            profile: { name: 'YOU', gender: 'M', suit: '#00e5ff' },
             pbs: {},
-            ghosts: {},
-            profile: { name: 'YOU', gender: 'male', suitColor: '#00e5ff' }
+            beaten: {}, // { [eventKey]: { [tierId]: [0,1,...] } }
+            medals: {}  // { [eventKey]: { [tierId]: { bronze, silver, gold } } }
         };
     }
+    let saveData = defaultSave();
+    try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) saveData = Object.assign(defaultSave(), JSON.parse(raw));
+    } catch (_) {}
+
     function persistSave() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
     }
 
-    let saveData = loadSave();
+    function getWR(stroke, dist) {
+        return WORLD_RECORDS[`${stroke}_${dist}`] || 20.0;
+    }
+
+    function getBeatenForEvent(evKey, tierId) {
+        if (!saveData.beaten[evKey]) saveData.beaten[evKey] = {};
+        if (!Array.isArray(saveData.beaten[evKey][tierId])) saveData.beaten[evKey][tierId] = [];
+        return saveData.beaten[evKey][tierId];
+    }
+
+    function getMedalsForEvent(evKey, tierId) {
+        if (!saveData.medals[evKey]) saveData.medals[evKey] = {};
+        if (!saveData.medals[evKey][tierId]) saveData.medals[evKey][tierId] = { bronze: false, silver: false, gold: false };
+        return saveData.medals[evKey][tierId];
+    }
+
+    function isTierUnlocked(tierIdx, evKey) {
+        if (tierIdx === 0) return true;
+        const prevTier = TIERS[tierIdx - 1];
+        const beaten = getBeatenForEvent(evKey, prevTier.id);
+        return beaten.includes(prevTier.rivals.length - 1);
+    }
+
+    function isRivalUnlocked(tierId, rivalIdx, evKey) {
+        if (rivalIdx === 0) return true;
+        return getBeatenForEvent(evKey, tierId).includes(rivalIdx - 1);
+    }
 
     // ==================== MENU SELECTION STATE ====================
     let selectedStroke = 'free';
     let selectedDist = 50;
     let selectedTierId = 'club';
     let selectedRivalIdx = 0;
+    let menuStep = 1; // 1 = Stroke, 2 = Distance, 3 = Tier & Rivals
+
+    // Achievements page filter state
+    let achTierId = 'club';
+    let achStroke = 'free';
+    let achDist = 50;
+
+    function formatTime(sec) {
+        if (sec === null || sec === undefined || isNaN(sec)) return '--';
+        if (sec < 60) return `${sec.toFixed(2)}s`;
+        const mins = Math.floor(sec / 60);
+        const rem = sec - mins * 60;
+        const mm = String(mins).padStart(2, '0');
+        const ss = rem.toFixed(2).padStart(5, '0');
+        return `${mm}:${ss}`;
+    }
 
     function getCurrentEventKey() {
         return `${selectedStroke}_${selectedDist}`;
     }
 
-    function getBeatenForEvent(evKey, tierId) {
-        if (!saveData.beaten || typeof saveData.beaten !== 'object') saveData.beaten = {};
-        if (!saveData.beaten[evKey] || Array.isArray(saveData.beaten[evKey])) {
-            saveData.beaten[evKey] = { club: [], county: [], regional: [], national: [] };
-        }
-        if (!Array.isArray(saveData.beaten[evKey][tierId])) {
-            saveData.beaten[evKey][tierId] = [];
-        }
-        return saveData.beaten[evKey][tierId];
-    }
-
-    function getWR(stroke, dist) {
-        const table = WORLD_RECORDS_SCM[stroke] || WORLD_RECORDS_SCM.free;
-        return table[dist] || table[100] || 50;
-    }
-
-    function isTierUnlocked(tierIdx, evKey = getCurrentEventKey()) {
-        if (tierIdx === 0) return true;
-        const prev = TIERS[tierIdx - 1];
-        return getBeatenForEvent(evKey, prev.id).length >= prev.rivals.length;
-    }
-
-    function isRivalUnlocked(tierId, rIdx, evKey = getCurrentEventKey()) {
-        if (rIdx === 0) return true;
-        const beaten = getBeatenForEvent(evKey, tierId);
-        return beaten.includes(rIdx - 1);
-    }
-
-    // ==================== LANDING / SWIMMER CREATOR ====================
-    function renderLanding() {
-        const profile = saveData.profile || (saveData.profile = { name: 'YOU', gender: 'male', suitColor: '#00e5ff' });
+    // ==================== SWIMMER CREATOR ====================
+    function renderCreator() {
+        const preview = document.getElementById('swimmerPreview');
         const nameInput = document.getElementById('swimmerNameInput');
-        if (nameInput) {
-            if (document.activeElement !== nameInput) {
-                nameInput.value = profile.name || 'YOU';
-            }
-            nameInput.oninput = () => {
-                profile.name = nameInput.value.toUpperCase().slice(0, 12);
-                persistSave();
-            };
+        preview.style.background = saveData.profile.suit;
+        preview.textContent = saveData.profile.gender === 'F' ? '🏊‍♀️' : '🏊‍♂️';
+        document.getElementById('previewNameLabel').textContent = saveData.profile.name || 'YOU';
+        if (document.activeElement !== nameInput) {
+            nameInput.value = saveData.profile.name === 'YOU' ? '' : saveData.profile.name;
         }
 
-        const badge = document.getElementById('swimmerPreviewBadge');
-        if (badge) {
-            badge.style.background = profile.suitColor;
-            badge.textContent = profile.gender === 'female' ? '🏊‍♀️' : '🏊‍♂️';
-        }
+        document.getElementById('genderMaleBtn').classList.toggle('ring-2', saveData.profile.gender === 'M');
+        document.getElementById('genderMaleBtn').classList.toggle('ring-[#00e5ff]', saveData.profile.gender === 'M');
+        document.getElementById('genderFemaleBtn').classList.toggle('ring-2', saveData.profile.gender === 'F');
+        document.getElementById('genderFemaleBtn').classList.toggle('ring-[#00e5ff]', saveData.profile.gender === 'F');
 
-        document.querySelectorAll('.gender-btn').forEach(btn => {
-            const active = btn.dataset.gender === profile.gender;
-            btn.classList.toggle('ring-2', active);
-            btn.classList.toggle('ring-[#00e5ff]', active);
+        const grid = document.getElementById('suitColorGrid');
+        grid.innerHTML = '';
+        SUIT_COLORS.forEach(c => {
+            const btn = document.createElement('button');
+            btn.className = `w-full aspect-square rounded-full border-2 ${saveData.profile.suit === c ? 'border-white scale-110' : 'border-transparent'}`;
+            btn.style.background = c;
             btn.onclick = () => {
-                if (nameInput) profile.name = nameInput.value.toUpperCase().slice(0, 12);
-                profile.gender = btn.dataset.gender;
-                playTone(500, 0.05);
-                persistSave();
-                renderLanding();
+                saveData.profile.suit = c;
+                playTone(540, 0.04);
+                renderCreator();
             };
+            grid.appendChild(btn);
         });
-
-        const swatches = document.getElementById('suitColorSwatches');
-        if (swatches) {
-            swatches.innerHTML = '';
-            SUIT_COLORS.forEach(col => {
-                const sw = document.createElement('button');
-                sw.type = 'button';
-                sw.className = `w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 ${profile.suitColor === col ? 'border-white scale-110 ring-2 ring-[#00e5ff]' : 'border-white/40'}`;
-                sw.style.background = col;
-                sw.title = col;
-                sw.onclick = () => {
-                    if (nameInput) profile.name = nameInput.value.toUpperCase().slice(0, 12);
-                    profile.suitColor = col;
-                    playTone(580, 0.05);
-                    persistSave();
-                    renderLanding();
-                };
-                swatches.appendChild(sw);
-            });
-        }
     }
 
     function openMenuFromLanding() {
@@ -723,956 +726,999 @@
         saveData.profile.name = cleaned || 'YOU';
         persistSave();
         playTone(660, 0.08, 'square', 0.06);
+        menuStep = 1;
         document.getElementById('landingScreen').classList.add('hidden');
         document.getElementById('menuScreen').classList.remove('hidden');
         renderMenu();
     }
 
-    // ==================== ACHIEVEMENTS & RECORDS ====================
-    function renderAchievements() {
-        const profile = saveData.profile || { name: 'YOU' };
-        document.getElementById('achSwimmerLabel').textContent = `${profile.name} — Medals & Personal Bests`;
-
-        let totalMedals = 0;
-        let totalRivals = 0;
-        const medalsGrid = document.getElementById('achMedalsGrid');
-        medalsGrid.innerHTML = '';
-
-        TIERS.forEach(t => {
-            const m = (saveData.medals && saveData.medals[t.id]) || { bronze: false, silver: false, gold: false };
-            const beatenCount = getBeatenForEvent(getCurrentEventKey(), t.id).length;
-            totalRivals += beatenCount;
-            if (m.bronze) totalMedals++;
-            if (m.silver) totalMedals++;
-            if (m.gold) totalMedals++;
-
-            const card = document.createElement('div');
-            card.className = 'bg-[#061423]/90 border border-[#1e4d7a] rounded-xl p-2.5 flex items-center justify-between gap-2';
-            card.innerHTML = `
-                <div>
-                    <div class="pixel-font text-[10px]" style="color:${t.color}">${t.name}</div>
-                    <div class="text-[9px] text-sky-300 mt-0.5">${beatenCount}/5 rivals beaten</div>
-                </div>
-                <div class="flex items-center gap-1.5 text-lg">
-                    <span title="Bronze (beat 3rd)" class="${m.bronze ? 'opacity-100 drop-shadow-[0_0_6px_rgba(217,119,6,0.9)]' : 'opacity-20 grayscale'}">🥉</span>
-                    <span title="Silver (beat 2nd)" class="${m.silver ? 'opacity-100 drop-shadow-[0_0_6px_rgba(203,213,225,0.9)]' : 'opacity-20 grayscale'}">🥈</span>
-                    <span title="Gold (beat 1st)" class="${m.gold ? 'opacity-100 drop-shadow-[0_0_8px_rgba(255,209,102,0.95)]' : 'opacity-20 grayscale'}">🥇</span>
-                </div>
-            `;
-            medalsGrid.appendChild(card);
-        });
-
-        let totalPbs = 0;
-        let totalEvents = 0;
-        const pbGrid = document.getElementById('achPbGrid');
-        pbGrid.innerHTML = '';
-
-        STROKES.forEach(s => {
-            DISTANCES.forEach(d => {
-                if (s.id === 'im' && d < 100) return;
-                totalEvents++;
-                const evKey = `${s.id}_${d}`;
-                const pb = saveData.pbs[evKey];
-                const wr = getWR(s.id, d);
-                if (pb) totalPbs++;
-
-                const row = document.createElement('div');
-                row.className = 'bg-[#061423]/90 border border-sky-900/80 rounded-lg px-2.5 py-2 flex items-center justify-between text-xs';
-                row.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span>${s.icon}</span>
-                        <span class="font-bold text-white">${d}m ${s.short}</span>
-                    </div>
-                    <div class="text-right">
-                        <span class="pixel-font text-[9px] ${pb ? 'text-[#00e5ff]' : 'text-slate-500'}">${pb ? pb.toFixed(2) + 's' : '--'}</span>
-                        <span class="text-[9px] text-sky-400/70 ml-1.5">WR ${wr.toFixed(2)}s</span>
-                    </div>
-                `;
-                pbGrid.appendChild(row);
-            });
-        });
-
-        document.getElementById('achTotalMedals').textContent = `${totalMedals}/12`;
-        document.getElementById('achTotalRivals').textContent = `${totalRivals}/20`;
-        document.getElementById('achTotalPbs').textContent = `${totalPbs}/${totalEvents}`;
-    }
-
-    // ==================== RENDER MENU ====================
+    // ==================== CAREER / MENU RENDERER ====================
     function renderMenu() {
+        const evKey = getCurrentEventKey();
+        const sObj = STROKES.find(x => x.id === selectedStroke) || STROKES[0];
+        const wr = getWR(selectedStroke, selectedDist);
+        const pb = saveData.pbs[evKey];
+
+        const avatar = document.getElementById('menuAvatar');
+        avatar.style.background = saveData.profile.suit;
+        avatar.textContent = (saveData.profile.name || 'Y')[0];
+        document.getElementById('menuSwimmerName').textContent = saveData.profile.name || 'YOU';
+
+        if (menuStep === 1) {
+            document.getElementById('eventLabel').textContent = 'Select Event Type';
+        } else if (menuStep === 2) {
+            document.getElementById('eventLabel').textContent = `${sObj.icon} ${sObj.name}`;
+        } else {
+            document.getElementById('eventLabel').textContent = `${sObj.icon} ${selectedDist}m ${sObj.name}`;
+        }
+
+        document.getElementById('menuStep1').classList.toggle('hidden', menuStep !== 1);
+        document.getElementById('menuStep2').classList.toggle('hidden', menuStep !== 2);
+        document.getElementById('menuStep3').classList.toggle('hidden', menuStep !== 3);
+        document.getElementById('menuStepBackBtn').classList.toggle('hidden', menuStep === 1);
+
+        const activeCls = 'px-2 py-1 rounded bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/50';
+        const doneCls = 'px-2 py-1 rounded bg-[#06d6a0]/15 text-[#06d6a0] border border-[#06d6a0]/40';
+        const idleCls = 'px-2 py-1 rounded bg-slate-800/80 text-slate-400 border border-transparent';
+        document.getElementById('stepCrumb1').className = menuStep === 1 ? activeCls : doneCls;
+        document.getElementById('stepCrumb2').className = menuStep === 2 ? activeCls : (menuStep > 2 ? doneCls : idleCls);
+        document.getElementById('stepCrumb3').className = menuStep === 3 ? activeCls : idleCls;
+
+        // Layer 1: Stroke buttons
         const strokeWrap = document.getElementById('strokeButtons');
         strokeWrap.innerHTML = '';
         STROKES.forEach(s => {
             const btn = document.createElement('button');
-            const active = s.id === selectedStroke;
-            btn.className = `btn-retro px-2 py-2 rounded-lg text-center flex flex-col items-center gap-0.5 ${active ? 'ring-2 ring-[#00e5ff]' : 'opacity-80'}`;
-            btn.innerHTML = `<span class="text-sm">${s.icon}</span><span class="text-[10px] font-bold text-white">${s.short}</span>`;
+            btn.className = 'btn-retro py-5 px-2 rounded-2xl flex flex-col items-center justify-center gap-2 hover:scale-[1.03] transition-transform';
+            btn.innerHTML = `
+                <span class="text-4xl">${s.icon}</span>
+                <span class="pixel-font text-[10px] text-white">${s.short}</span>
+                <span class="text-[10px] text-sky-300 font-semibold">${s.name}</span>
+            `;
             btn.onclick = () => {
                 selectedStroke = s.id;
                 if (selectedStroke === 'im' && selectedDist < 100) selectedDist = 100;
-                playTone(520, 0.05);
+                playTone(520, 0.06);
+                menuStep = 2;
                 renderMenu();
             };
             strokeWrap.appendChild(btn);
         });
 
+        // Layer 2: Distance buttons
+        document.getElementById('step2Title').textContent = `${sObj.icon} ${sObj.name.toUpperCase()} DISTANCES`;
         const distWrap = document.getElementById('distButtons');
         distWrap.innerHTML = '';
         DISTANCES.forEach(d => {
             const disabled = selectedStroke === 'im' && d < 100;
+            const dKey = `${selectedStroke}_${d}`;
+            const dWr = getWR(selectedStroke, d);
+            const dPb = saveData.pbs[dKey];
             const btn = document.createElement('button');
-            const active = d === selectedDist;
             btn.disabled = disabled;
-            btn.className = `btn-retro py-2 rounded-lg text-xs font-bold text-white ${active ? 'ring-2 ring-[#00e5ff]' : 'opacity-80'}`;
-            btn.textContent = d + 'm';
+            btn.className = 'btn-retro py-4 px-2 rounded-2xl flex flex-col items-center gap-1 hover:scale-[1.03] transition-transform';
+            btn.innerHTML = `
+                <span class="pixel-font text-base sm:text-lg text-white">${d}m</span>
+                <span class="text-[10px] font-bold text-[#ffd166]">WR: ${formatTime(dWr)}</span>
+                <span class="text-[10px] font-bold text-[#00e5ff]">${dPb ? 'PB: ' + formatTime(dPb) : 'PB: --'}</span>
+            `;
             btn.onclick = () => {
                 selectedDist = d;
-                playTone(560, 0.05);
+                const newKey = getCurrentEventKey();
+                const tIdx = TIERS.findIndex(t => t.id === selectedTierId);
+                if (!isTierUnlocked(tIdx, newKey)) selectedTierId = 'club';
+                if (!isRivalUnlocked(selectedTierId, selectedRivalIdx, newKey)) selectedRivalIdx = 0;
+                playTone(580, 0.06);
+                menuStep = 3;
                 renderMenu();
             };
             distWrap.appendChild(btn);
         });
 
-        const sObj = STROKES.find(x => x.id === selectedStroke);
-        const wr = getWR(selectedStroke, selectedDist);
-        const evKey = `${selectedStroke}_${selectedDist}`;
-        const pb = saveData.pbs[evKey];
-        document.getElementById('eventLabel').textContent = `${selectedDist}m ${sObj.name}`;
-        document.getElementById('wrBadge').textContent = `WR: ${wr.toFixed(2)}s`;
-        document.getElementById('pbBadge').textContent = pb ? `PB: ${pb.toFixed(2)}s` : 'PB: --';
+        // Layer 3: Tiers & Rivals
+        document.getElementById('wrBadge').textContent = `WR: ${formatTime(wr)}`;
+        document.getElementById('pbBadge').textContent = pb ? `PB: ${formatTime(pb)}` : 'PB: --';
 
-        // Tiers
-        const evKeyForMenu = getCurrentEventKey();
-        if (!isTierUnlocked(TIERS.findIndex(t => t.id === selectedTierId), evKeyForMenu)) {
-            selectedTierId = 'club';
-            selectedRivalIdx = 0;
-        }
         const tierWrap = document.getElementById('tierButtons');
         tierWrap.innerHTML = '';
         TIERS.forEach((t, idx) => {
-            const unlocked = isTierUnlocked(idx, evKeyForMenu);
+            const unlocked = isTierUnlocked(idx, evKey);
             const active = t.id === selectedTierId;
             const btn = document.createElement('button');
             btn.disabled = !unlocked;
-            btn.className = `btn-retro py-2 rounded-lg text-[10px] sm:text-xs font-bold ${active ? 'ring-2 ring-[#00e5ff]' : 'opacity-80'}`;
+            btn.className = `btn-retro py-2.5 px-1 rounded-xl pixel-font text-[9px] sm:text-[10px] ${active ? 'ring-2 ring-[#00e5ff]' : 'opacity-80'}`;
             btn.style.color = unlocked ? t.color : '#64748b';
             btn.textContent = unlocked ? t.name : `🔒 ${t.name}`;
             btn.onclick = () => {
                 selectedTierId = t.id;
-                selectedRivalIdx = 0;
-                playTone(480, 0.05);
+                if (!isRivalUnlocked(selectedTierId, selectedRivalIdx, evKey)) selectedRivalIdx = 0;
+                playTone(580, 0.05);
                 renderMenu();
             };
             tierWrap.appendChild(btn);
         });
 
-        // Rivals
-        const tier = TIERS.find(t => t.id === selectedTierId);
-        const beaten = getBeatenForEvent(evKeyForMenu, tier.id);
-        if (!isRivalUnlocked(tier.id, selectedRivalIdx, evKeyForMenu)) {
-            selectedRivalIdx = 0;
-        }
-        document.getElementById('tierProgressText').textContent = `${beaten.length}/5 BEATEN`;
+        const activeTier = TIERS.find(t => t.id === selectedTierId) || TIERS[0];
+        const beatenArr = getBeatenForEvent(evKey, activeTier.id);
+        document.getElementById('tierProgressText').textContent = `${beatenArr.length}/${activeTier.rivals.length} BEATEN`;
 
-        const rivalGrid = document.getElementById('rivalGrid');
-        rivalGrid.innerHTML = '';
-        tier.rivals.forEach((r, idx) => {
-            const unlocked = isRivalUnlocked(tier.id, idx, evKeyForMenu);
-            const isBeaten = beaten.includes(idx);
-            const active = idx === selectedRivalIdx;
+        const rivalWrap = document.getElementById('rivalGrid');
+        rivalWrap.innerHTML = '';
+        activeTier.rivals.forEach((r, idx) => {
+            const isBeaten = beatenArr.includes(idx);
+            const isUnlocked = isRivalUnlocked(activeTier.id, idx, evKey);
+            const isSelected = idx === selectedRivalIdx;
             const targetTime = wr * r.factor;
 
             const card = document.createElement('button');
-            card.disabled = !unlocked;
-            card.className = `btn-retro p-2.5 rounded-xl flex items-center justify-between text-left ${active ? 'ring-2 ring-[#00e5ff]' : ''}`;
+            card.disabled = !isUnlocked;
+            card.className = `btn-retro rounded-xl p-2.5 flex items-center justify-between text-left ${isSelected ? 'ring-2 ring-[#00e5ff]' : ''} ${isBeaten ? 'border-[#06d6a0]' : ''}`;
             card.innerHTML = `
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full border-2 border-white/70 flex items-center justify-center text-xs font-black text-slate-950" style="background:${unlocked ? r.suit : '#334155'}">
-                        ${unlocked ? (idx + 1) : '🔒'}
+                    <div class="w-9 h-9 rounded-full border-2 border-white/70 flex items-center justify-center text-xs font-black text-slate-950" style="background:${isUnlocked || isBeaten ? r.suit : '#334155'}">
+                        ${isBeaten ? '✓' : (isUnlocked ? (idx + 1) : '🔒')}
                     </div>
                     <div>
-                        <div class="pixel-font text-[10px] text-white">${r.name} ${isBeaten ? '<span class="text-[#06d6a0]">✓</span>' : ''}</div>
+                        <div class="pixel-font text-[10px] text-white">${r.name}</div>
                         <div class="text-[10px] text-sky-300">${r.style}</div>
                     </div>
                 </div>
                 <div class="text-right">
-                    <div class="pixel-font text-[9px] text-[#ffd166]">~${targetTime.toFixed(2)}s</div>
-                    <div class="text-[9px] text-sky-400">${isBeaten ? 'BEATEN' : (unlocked ? 'READY' : 'LOCKED')}</div>
+                    <div class="pixel-font text-[9px] text-[#ffd166]">~${formatTime(targetTime)}</div>
+                    <div class="text-[9px] font-bold ${isBeaten ? 'text-[#06d6a0]' : (isUnlocked ? 'text-sky-400' : 'text-slate-500')}">
+                        ${isBeaten ? 'BEATEN' : (isUnlocked ? 'READY' : 'LOCKED')}
+                    </div>
                 </div>
             `;
             card.onclick = () => {
                 selectedRivalIdx = idx;
-                playTone(600, 0.05);
+                playTone(620, 0.05);
                 renderMenu();
             };
-            rivalGrid.appendChild(card);
+            rivalWrap.appendChild(card);
         });
     }
 
-    // ==================== GAME ENGINE ====================
+    // ==================== ACHIEVEMENTS RENDERER ====================
+    function renderAchievements() {
+        let totalMedals = 0, totalBeaten = 0;
+        Object.keys(saveData.medals).forEach(ek => {
+            Object.keys(saveData.medals[ek]).forEach(tid => {
+                const m = saveData.medals[ek][tid];
+                if (m.bronze) totalMedals++;
+                if (m.silver) totalMedals++;
+                if (m.gold) totalMedals++;
+            });
+        });
+        Object.keys(saveData.beaten).forEach(ek => {
+            Object.keys(saveData.beaten[ek]).forEach(tid => {
+                totalBeaten += (saveData.beaten[ek][tid] || []).length;
+            });
+        });
+        document.getElementById('achTotalMedals').textContent = totalMedals;
+        document.getElementById('achTotalBeaten').textContent = totalBeaten;
+        document.getElementById('achTotalPbs').textContent = Object.keys(saveData.pbs).length;
+
+        // Tier tabs
+        const tTabs = document.getElementById('achTierTabs');
+        tTabs.innerHTML = '';
+        TIERS.forEach(t => {
+            const btn = document.createElement('button');
+            btn.className = `btn-retro py-2 rounded-xl pixel-font text-[9px] ${achTierId === t.id ? 'ring-2 ring-[#00e5ff]' : 'opacity-80'}`;
+            btn.style.color = t.color;
+            btn.textContent = t.name;
+            btn.onclick = () => { achTierId = t.id; playTone(520, 0.04); renderAchievements(); };
+            tTabs.appendChild(btn);
+        });
+
+        // Stroke buttons
+        const sBtns = document.getElementById('achStrokeBtns');
+        sBtns.innerHTML = '';
+        STROKES.forEach(s => {
+            const btn = document.createElement('button');
+            btn.className = `btn-retro py-2 rounded-xl text-[10px] font-bold flex flex-col items-center ${achStroke === s.id ? 'ring-2 ring-[#00e5ff] text-white' : 'text-sky-300 opacity-80'}`;
+            btn.innerHTML = `<span class="text-base">${s.icon}</span><span>${s.short}</span>`;
+            btn.onclick = () => {
+                achStroke = s.id;
+                if (achStroke === 'im' && achDist < 100) achDist = 100;
+                playTone(540, 0.04);
+                renderAchievements();
+            };
+            sBtns.appendChild(btn);
+        });
+
+        // Distance buttons
+        const dBtns = document.getElementById('achDistBtns');
+        dBtns.innerHTML = '';
+        DISTANCES.forEach(d => {
+            const disabled = achStroke === 'im' && d < 100;
+            const btn = document.createElement('button');
+            btn.disabled = disabled;
+            btn.className = `btn-retro py-2 rounded-xl pixel-font text-[10px] ${achDist === d ? 'ring-2 ring-[#00e5ff] text-white' : 'text-sky-300 opacity-80'}`;
+            btn.textContent = `${d}m`;
+            btn.onclick = () => { achDist = d; playTone(560, 0.04); renderAchievements(); };
+            dBtns.appendChild(btn);
+        });
+
+        // Breakdown Card
+        const evKey = `${achStroke}_${achDist}`;
+        const sObj = STROKES.find(x => x.id === achStroke) || STROKES[0];
+        const tObj = TIERS.find(x => x.id === achTierId) || TIERS[0];
+        const wr = getWR(achStroke, achDist);
+        const pb = saveData.pbs[evKey];
+        const medals = getMedalsForEvent(evKey, achTierId);
+        const beatenArr = getBeatenForEvent(evKey, achTierId);
+
+        document.getElementById('achDetailTitle').textContent = `${sObj.icon} ${achDist}m ${sObj.name.toUpperCase()}`;
+        const tierLabel = document.getElementById('achDetailTier');
+        tierLabel.textContent = `${tObj.name} Level`;
+        tierLabel.style.color = tObj.color;
+        document.getElementById('achDetailPb').textContent = pb ? formatTime(pb) : '--';
+        document.getElementById('achDetailWr').textContent = formatTime(wr);
+
+        const setMedalCard = (id, won) => {
+            const el = document.getElementById(id);
+            el.className = won
+                ? 'rounded-xl p-2 text-center border-2 border-[#ffd166] bg-[#ffd166]/20'
+                : 'rounded-xl p-2 text-center border border-slate-700 bg-slate-900/50 opacity-40';
+        };
+        setMedalCard('achMedalBronze', medals.bronze);
+        setMedalCard('achMedalSilver', medals.silver);
+        setMedalCard('achMedalGold', medals.gold);
+
+        const rivalsWrap = document.getElementById('achRivalsList');
+        rivalsWrap.innerHTML = '';
+        tObj.rivals.forEach((r, idx) => {
+            const isBeaten = beatenArr.includes(idx);
+            const isUnlocked = isRivalUnlocked(achTierId, idx, evKey);
+            const targetTime = wr * r.factor;
+            const card = document.createElement('div');
+            card.className = `rounded-xl p-2.5 border flex items-center justify-between ${isBeaten ? 'border-[#06d6a0] bg-[#06d6a0]/10' : 'border-[#1e4d7a] bg-[#061626]'}`;
+            card.innerHTML = `
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black text-slate-950" style="background:${isUnlocked || isBeaten ? r.suit : '#334155'}">
+                        ${isBeaten ? '✓' : (isUnlocked ? (idx + 1) : '🔒')}
+                    </div>
+                    <div>
+                        <div class="pixel-font text-[10px] text-white">${r.name}</div>
+                        <div class="text-[9px] text-sky-300">${r.style}</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="pixel-font text-[9px] text-[#ffd166]">~${formatTime(targetTime)}</div>
+                    <div class="text-[9px] font-bold ${isBeaten ? 'text-[#06d6a0]' : (isUnlocked ? 'text-sky-400' : 'text-slate-500')}">
+                        ${isBeaten ? 'BEATEN' : (isUnlocked ? 'READY' : 'LOCKED')}
+                    </div>
+                </div>
+            `;
+            rivalsWrap.appendChild(card);
+        });
+    }
+
+    // ==================== RACE ENGINE ====================
     const canvas = document.getElementById('poolCanvas');
     const ctx = canvas.getContext('2d');
-    let animId = null;
-    let lastTs = 0;
-
-    let game = {
-        phase: 'idle', // waiting, countdown, running, finished
-        mode: 'race',
-        lapLen: 25,
-        totalLaps: 2,
-        elapsed: 0,
-        countdownTimer: 0,
-        countdownStage: -1, // 0=READY, 1=SET, 2=GO
-        playerDist: 0,
-        playerSpeed: 0,
-        playerDir: 1,
-        playerLap: 0,
-        playerStamina: 100,
-        playerAnimPhase: 0,
-        rivalDist: 0,
-        rivalSpeed: 0,
-        rivalDir: 1,
-        rivalAnimPhase: 0,
-        rivalTargetTime: 25,
-        rival: null,
-        tier: null,
-        cursorPos: 0.5,
-        cursorDir: 1,
-        cursorSpeed: 1.0, // dynamic based on accuracy
-        turnState: 'none', // none, amber, green, done
-        turnTriggeredLap: -1,
-        splashes: [],
-        pbGhost: null,
-        ghostDist: 0,
-        ghostLog: [],
-        ghostSampleTimer: 0,
-        diveBonusDone: false,
-        diveWindowTimer: 0,
-        feedbackTimer: 0
-    };
-
     function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(rect.width));
+        canvas.height = Math.max(180, Math.floor(rect.height));
     }
     window.addEventListener('resize', resizeCanvas);
 
-    function getActiveStroke(dist) {
-        if (selectedStroke !== 'im') return selectedStroke;
-        const frac = dist / selectedDist;
-        if (frac < 0.25) return 'fly';
-        if (frac < 0.5) return 'back';
-        if (frac < 0.75) return 'breast';
-        return 'free';
-    }
+    let rafId = null;
+    let lastTs = 0;
+    let bannerTimer = null;
 
-    // Returns the target speed ceiling for the current tier so well-timed runs
-    // beat the tier's fastest rival by ~1-2s (and National caps at WR - 1.00s)
-    function getTierPaceSpeed() {
-        const wr = getWR(selectedStroke, selectedDist);
-        const tier = game.tier || TIERS.find(t => t.id === selectedTierId) || TIERS[0];
-        const bestFactor = tier.rivals[tier.rivals.length - 1].factor;
-        const bestTierTime = wr * bestFactor;
-        const margin = (tier.id === 'national') ? 1.0 : 1.5; // 1.0s max ahead of WR, ~1.5s ahead of lower tiers
-        const targetFastest = Math.max(wr - 1.0, bestTierTime - margin);
-        return selectedDist / targetFastest;
-    }
+    const game = {
+        phase: 'idle', // idle, waiting, countdown, dive, running, finished
+        stroke: 'free',
+        dist: 50,
+        tier: TIERS[0],
+        rival: TIERS[0].rivals[0],
+        elapsed: 0,
+        countdownTimer: 0,
+        countdownStep: 0,
+        diveTimer: 0,
+        diveUsed: false,
+        playerPos: 0,
+        playerVel: 0,
+        playerStamina: 100,
+        playerLap: 1,
+        playerDir: 1,
+        playerAnim: 0,
+        rivalPos: 0,
+        rivalLap: 1,
+        rivalDir: 1,
+        rivalAnim: 0,
+        cursor: 0.5,
+        cursorDir: 1,
+        cursorSpeed: 1.35,
+        turnReady: false,
+        turnUsed: false,
+        wr: 20,
+        rivalTargetTime: 25,
+        tierBestTime: 25,
+        particles: []
+    };
 
-    function showToast(text, color = '#ffd166', duration = 0) {
-        const wrap = document.getElementById('centerToast');
-        const el = document.getElementById('centerToastText');
+    function showBanner(text, color = '#ffd166', dur = 750) {
+        const el = document.getElementById('bannerText');
         el.textContent = text;
         el.style.color = color;
-        wrap.classList.remove('hidden');
-        if (duration > 0) {
-            setTimeout(() => {
-                if (el.textContent === text) wrap.classList.add('hidden');
-            }, duration);
-        }
-    }
-
-    function showFeedback(text, color) {
-        const pill = document.getElementById('feedbackPill');
-        pill.textContent = text;
-        pill.style.color = color;
-        pill.style.borderColor = color;
-        pill.classList.remove('hidden');
-        game.feedbackTimer = 0.75;
+        el.style.opacity = '1';
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => { el.style.opacity = '0'; }, dur);
     }
 
     function spawnSplash(x, y, count = 8, color = '#e0f2fe') {
         for (let i = 0; i < count; i++) {
-            game.splashes.push({
+            game.particles.push({
                 x, y,
                 vx: (Math.random() - 0.5) * 90,
-                vy: (Math.random() - 0.5) * 90,
-                life: 0.45 + Math.random() * 0.25,
-                size: 2 + Math.random() * 4,
+                vy: (Math.random() - 0.5) * 70,
+                r: 2 + Math.random() * 3,
+                life: 0.35 + Math.random() * 0.25,
+                maxLife: 0.6,
                 color
             });
         }
     }
 
     function startRace() {
-        ensureAudio();
-        try {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(() => {});
-            }
-            if (screen.orientation && screen.orientation.lock) {
-                screen.orientation.lock('landscape').catch(() => {});
-            }
-        } catch (_) {}
-
-        const tier = TIERS.find(t => t.id === selectedTierId);
-        const rival = tier.rivals[selectedRivalIdx];
+        const sObj = STROKES.find(x => x.id === selectedStroke) || STROKES[0];
+        const tier = TIERS.find(t => t.id === selectedTierId) || TIERS[0];
+        const rival = tier.rivals[selectedRivalIdx] || tier.rivals[0];
         const wr = getWR(selectedStroke, selectedDist);
-        const evKey = `${selectedStroke}_${selectedDist}`;
+        const bestFactor = tier.rivals[tier.rivals.length - 1].factor;
 
-        game = {
+        Object.assign(game, {
             phase: 'waiting',
-            mode: 'race',
-            lapLen: 25,
-            totalLaps: selectedDist / 25,
+            stroke: selectedStroke,
+            dist: selectedDist,
+            tier,
+            rival,
             elapsed: 0,
             countdownTimer: 0,
-            countdownStage: -1,
-            playerDist: 0,
-            playerSpeed: 0,
-            playerDir: 1,
-            playerLap: 0,
+            countdownStep: 0,
+            diveTimer: 0,
+            diveUsed: false,
+            playerPos: 0,
+            playerVel: 0,
             playerStamina: 100,
-            playerAnimPhase: 0,
-            rivalDist: 0,
-            rivalSpeed: 0,
+            playerLap: 1,
+            playerDir: 1,
+            playerAnim: 0,
+            rivalPos: 0,
+            rivalLap: 1,
             rivalDir: 1,
-            rivalAnimPhase: 0,
-            rivalTargetTime: wr * rival.factor,
-            rival,
-            tier,
-            cursorPos: 0.5,
+            rivalAnim: 0,
+            cursor: 0.5,
             cursorDir: 1,
-            cursorSpeed: 0.85,
-            turnState: 'none',
-            turnTriggeredLap: -1,
-            splashes: [],
-            pbGhost: saveData.ghosts[evKey] || null,
-            ghostDist: 0,
-            ghostLog: [],
-            ghostSampleTimer: 0,
-            diveBonusDone: false,
-            diveWindowTimer: 0,
-            feedbackTimer: 0
-        };
+            cursorSpeed: 1.35,
+            turnReady: false,
+            turnUsed: false,
+            wr,
+            rivalTargetTime: wr * rival.factor,
+            tierBestTime: wr * bestFactor,
+            particles: []
+        });
+
+        document.getElementById('hudEventTitle').textContent = `${selectedDist}m ${sObj.name.toUpperCase()}`;
+        document.getElementById('hudMatchup').textContent = `${saveData.profile.name} vs. ${rival.name}`;
+        document.getElementById('hudTimer').textContent = '0.00s';
+        document.getElementById('hudDist').textContent = `0 / ${selectedDist}m`;
+        document.getElementById('staminaFill').style.width = '100%';
+        document.getElementById('preRaceSub').textContent = `${selectedDist}m ${sObj.name} • ${tier.name} vs. ${rival.name}`;
+        document.getElementById('letsRaceOverlay').classList.remove('hidden');
+
+        const actionBtn = document.getElementById('actionBtn');
+        actionBtn.textContent = selectedStroke === 'back' ? 'PUSH OFF! (↑)' : 'DIVE! (↑)';
+        actionBtn.className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
 
         document.getElementById('menuScreen').classList.add('hidden');
         document.getElementById('resultsModal').classList.add('hidden');
         document.getElementById('raceScreen').classList.remove('hidden');
-        document.getElementById('rotateOverlay').classList.add('active-race');
-
-        const sObj = STROKES.find(x => x.id === selectedStroke);
-        document.getElementById('hudEvent').textContent = `${selectedDist}m ${sObj.short}`;
-        document.getElementById('hudRival').textContent = `vs ${rival.name} (${tier.name})`;
-        document.getElementById('hudLap').textContent = `1/${game.totalLaps}`;
-        document.getElementById('hudTimer').textContent = '0.00';
-        document.getElementById('centerToast').classList.add('hidden');
-        document.getElementById('letsRaceOverlay').classList.remove('hidden');
-
-        updateActionBtnVisual();
         resizeCanvas();
-        lastTs = performance.now();
-        if (animId) cancelAnimationFrame(animId);
-        animId = requestAnimationFrame(loop);
+
+        if (!rafId) {
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(loop);
+        }
     }
 
-    function returnToMenu() {
-        if (animId) cancelAnimationFrame(animId);
-        game.phase = 'idle';
-        document.getElementById('raceScreen').classList.add('hidden');
-        document.getElementById('resultsModal').classList.add('hidden');
+    function beginCountdown() {
         document.getElementById('letsRaceOverlay').classList.add('hidden');
-        document.getElementById('rotateOverlay').classList.remove('active-race');
-        document.getElementById('centerToast').classList.add('hidden');
-        document.getElementById('menuScreen').classList.remove('hidden');
-        renderMenu();
+        game.phase = 'countdown';
+        game.countdownTimer = 0;
+        game.countdownStep = 1;
+        showBanner('READY...', '#38bdf8', 900);
+        playTone(440, 0.12);
     }
 
-    function updateActionBtnVisual() {
-        const btn = document.getElementById('actionBtn');
-        btn.classList.remove('btn-amber', 'btn-green');
-        const isBack = selectedStroke === 'back';
-        if (game.phase === 'waiting') {
-            btn.textContent = isBack ? 'PUSH OFF' : 'DIVE';
-        } else if (game.phase === 'countdown') {
-            btn.textContent = game.countdownStage === 2 ? (isBack ? 'PUSH OFF!' : 'DIVE!') : 'READY...';
-        } else if (game.phase === 'running' && game.diveWindowTimer > 0 && !game.diveBonusDone) {
-            btn.classList.add('btn-green');
-            btn.textContent = isBack ? 'PUSH OFF!' : 'DIVE!';
-        } else if (game.turnState === 'amber') {
-            btn.classList.add('btn-amber');
-            btn.textContent = 'WAIT...';
-        } else if (game.turnState === 'green') {
-            btn.classList.add('btn-green');
-            btn.textContent = 'TURN NOW!';
-        } else {
-            btn.textContent = 'TURN';
+    function handleActionInput() {
+        if (game.phase === 'dive' && !game.diveUsed) {
+            game.diveUsed = true;
+            const baseSpeed = game.dist / game.tierBestTime;
+            game.playerVel = baseSpeed * 1.18;
+            game.phase = 'running';
+            showBanner(game.stroke === 'back' ? 'GREAT PUSH-OFF!' : 'GREAT DIVE!', '#06d6a0', 650);
+            playTone(760, 0.12, 'square', 0.06);
+            spawnSplash(canvas.width * 0.12, canvas.height * 0.65, 14, '#7dd3fc');
+            document.getElementById('actionBtn').textContent = 'TURN (↑)';
+            document.getElementById('actionBtn').className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
+            return;
+        }
+        if (game.phase === 'running' && game.turnReady && !game.turnUsed) {
+            game.turnUsed = true;
+            game.turnReady = false;
+            const baseSpeed = game.dist / game.tierBestTime;
+            game.playerVel = Math.max(game.playerVel, baseSpeed * 1.12);
+            showBanner('FAST TURN!', '#06d6a0', 550);
+            playTone(690, 0.1, 'triangle', 0.06);
+            document.getElementById('actionBtn').className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
         }
     }
 
     function handleStrokeInput() {
+        if (game.phase === 'dive') {
+            game.phase = 'running';
+            document.getElementById('actionBtn').textContent = 'TURN (↑)';
+            document.getElementById('actionBtn').className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
+        }
         if (game.phase !== 'running') return;
-        const tierMaxSpeed = getTierPaceSpeed();
 
-        // Distance from center (0.5)
-        const d = Math.abs(game.cursorPos - 0.5);
+        const diff = Math.abs(game.cursor - 0.5);
+        const baseSpeed = game.dist / game.tierBestTime;
+        const capMult = game.tier.id === 'national' ? 1.07 : 1.14;
+        const maxSpeed = baseSpeed * capMult;
         let boost = 0;
-        let stamDelta = 0;
 
-        // Slightly tightened PERFECT / GOOD windows and boosts
-        if (d <= 0.078) {
-            // PERFECT
-            boost = tierMaxSpeed * 0.37;
-            stamDelta = -1.4;
-            game.cursorSpeed = Math.min(1.75, game.cursorSpeed + 0.09);
-            showFeedback('PERFECT!', '#06d6a0');
-            playTone(760, 0.06, 'square', 0.05);
-        } else if (d <= 0.21) {
-            // GOOD
-            boost = tierMaxSpeed * 0.22;
-            stamDelta = -2.4;
-            game.cursorSpeed = Math.max(0.82, game.cursorSpeed - 0.02);
-            showFeedback('GOOD', '#ffd166');
-            playTone(540, 0.06, 'triangle', 0.05);
+        if (diff <= 0.078) {
+            boost = baseSpeed * 0.34;
+            game.playerStamina = Math.min(100, game.playerStamina + 1.5);
+            game.cursorSpeed = Math.min(2.15, game.cursorSpeed + 0.06);
+            showBanner('PERFECT!', '#ffd166', 400);
+            playTone(880, 0.07, 'square', 0.045);
+        } else if (diff <= 0.21) {
+            boost = baseSpeed * 0.22;
+            game.playerStamina = Math.max(25, game.playerStamina - 1.2);
+            game.cursorSpeed = Math.max(1.3, game.cursorSpeed - 0.02);
+            showBanner('GOOD', '#06d6a0', 350);
+            playTone(640, 0.06, 'triangle', 0.045);
         } else {
-            // OK / MISS
-            boost = tierMaxSpeed * 0.09;
-            stamDelta = -3.7;
-            game.cursorSpeed = Math.max(0.78, game.cursorSpeed - 0.05);
-            showFeedback('OK', '#ef476f');
-            playTone(260, 0.07, 'sawtooth', 0.04);
+            boost = baseSpeed * 0.08;
+            game.playerStamina = Math.max(20, game.playerStamina - 3.5);
+            game.cursorSpeed = Math.max(1.25, game.cursorSpeed - 0.08);
+            showBanner('MISS', '#f87171', 350);
+            playTone(260, 0.09, 'sawtooth', 0.04);
         }
 
-        const stamMult = 0.68 + 0.32 * (game.playerStamina / 100);
-        game.playerSpeed = Math.min(tierMaxSpeed * 1.04, game.playerSpeed + boost * stamMult);
-        game.playerStamina = Math.max(15, game.playerStamina + stamDelta);
+        const stamFactor = 0.72 + 0.28 * (game.playerStamina / 100);
+        game.playerVel = Math.min(maxSpeed, game.playerVel + boost * stamFactor);
+        const px = getSwimmerX(game.playerPos);
+        spawnSplash(px, canvas.height * 0.66, 7, '#bae6fd');
     }
 
-    function handleActionInput() {
-        const isBack = selectedStroke === 'back';
-        if (game.phase === 'countdown') {
-            if (game.countdownStage >= 2 && !game.diveBonusDone) {
-                game.diveBonusDone = true;
-                game.diveWindowTimer = 0;
-                game.playerSpeed = getTierPaceSpeed() * 0.98;
-                showFeedback(isBack ? 'GREAT PUSH-OFF!' : 'GREAT DIVE!', '#06d6a0');
-                playTone(820, 0.12, 'square', 0.07);
-                updateActionBtnVisual();
-            }
-            return;
-        }
-        if (game.phase !== 'running') return;
-
-        // Allow dive / push-off right after GO! fires
-        if (game.diveWindowTimer > 0 && !game.diveBonusDone) {
-            game.diveBonusDone = true;
-            game.diveWindowTimer = 0;
-            game.playerSpeed = getTierPaceSpeed() * 0.98;
-            showFeedback(isBack ? 'GREAT PUSH-OFF!' : 'GREAT DIVE!', '#06d6a0');
-            playTone(820, 0.12, 'square', 0.07);
-            updateActionBtnVisual();
-            return;
-        }
-
-        if (game.turnState === 'green') {
-            game.playerSpeed = getTierPaceSpeed() * 1.03;
-            game.playerStamina = Math.min(100, game.playerStamina + 8);
-            game.turnState = 'done';
-            showFeedback('PERFECT TURN!', '#06d6a0');
-            playTone(880, 0.1, 'square', 0.07);
-            updateActionBtnVisual();
-        } else if (game.turnState === 'amber') {
-            game.playerSpeed = getTierPaceSpeed() * 0.76;
-            game.turnState = 'done';
-            showFeedback('GOOD TURN', '#ffd166');
-            playTone(620, 0.09, 'triangle', 0.06);
-            updateActionBtnVisual();
-        }
+    function getSwimmerX(distMeters) {
+        const totalLaps = Math.max(1, Math.round(game.dist / 25));
+        const lapIdx = Math.min(totalLaps - 1, Math.floor(distMeters / 25));
+        const lapProg = (distMeters % 25) / 25;
+        const norm = (lapIdx % 2 === 0) ? lapProg : (1 - lapProg);
+        const pad = Math.max(36, canvas.width * 0.06);
+        return pad + norm * (canvas.width - pad * 2);
     }
 
     function finishRace() {
         game.phase = 'finished';
-        document.getElementById('centerToast').classList.add('hidden');
-        const wr = getWR(selectedStroke, selectedDist);
-        // Clamp player time so it can never be more than 1.00s better than the World Record
-        const finalPlayerTime = Math.max(wr - 1.0, game.elapsed);
+        const minAllowed = Math.max(1, game.wr - 1.0);
+        const finalPlayerTime = Math.max(minAllowed, game.elapsed);
         const rivalTime = game.rivalTargetTime;
         const won = finalPlayerTime <= rivalTime;
 
-        const evKey = `${selectedStroke}_${selectedDist}`;
-        if (!saveData.pbs[evKey] || finalPlayerTime < saveData.pbs[evKey]) {
+        const evKey = getCurrentEventKey();
+        const prevPb = saveData.pbs[evKey];
+        let isNewPb = false;
+        if (!prevPb || finalPlayerTime < prevPb) {
             saveData.pbs[evKey] = finalPlayerTime;
-            saveData.ghosts[evKey] = game.ghostLog;
+            isNewPb = true;
         }
 
-        let unlockMsg = '';
+        let medalWon = '';
         if (won) {
-            const arr = getBeatenForEvent(evKey, game.tier.id);
-            if (!arr.includes(selectedRivalIdx)) {
-                arr.push(selectedRivalIdx);
-                if (selectedRivalIdx + 1 < game.tier.rivals.length) {
-                    unlockMsg = `Unlocked Rival #${selectedRivalIdx + 2}: ${game.tier.rivals[selectedRivalIdx + 1].name} (${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short})!`;
-                } else {
-                    const tIdx = TIERS.findIndex(t => t.id === game.tier.id);
-                    if (tIdx + 1 < TIERS.length) {
-                        unlockMsg = `Tier Complete! Unlocked ${TIERS[tIdx + 1].name} Tier for ${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short}!`;
-                    } else {
-                        unlockMsg = `You conquered the National Championship in ${selectedDist}m ${STROKES.find(x => x.id === selectedStroke).short}!`;
-                    }
-                }
-            }
-
-            // Award Bronze (beat 3rd = idx 2), Silver (beat 2nd = idx 3), Gold (beat 1st = idx 4)
-            if (!saveData.medals) saveData.medals = {};
-            const tm = saveData.medals[game.tier.id] || (saveData.medals[game.tier.id] = { bronze: false, silver: false, gold: false });
-            let medalMsg = '';
-            if (selectedRivalIdx === 2 && !tm.bronze) { tm.bronze = true; medalMsg = `🥉 BRONZE MEDAL earned in ${game.tier.name}!`; }
-            if (selectedRivalIdx === 3 && !tm.silver) { tm.silver = true; medalMsg = `🥈 SILVER MEDAL earned in ${game.tier.name}!`; }
-            if (selectedRivalIdx === 4 && !tm.gold)   { tm.gold = true;   medalMsg = `🥇 GOLD MEDAL earned in ${game.tier.name}!`; }
-            if (medalMsg) unlockMsg = unlockMsg ? `${medalMsg} ${unlockMsg}` : medalMsg;
-
-            playTone(784, 0.12);
-            setTimeout(() => playTone(1046, 0.2), 120);
+            const beaten = getBeatenForEvent(evKey, game.tier.id);
+            if (!beaten.includes(selectedRivalIdx)) beaten.push(selectedRivalIdx);
+            const medals = getMedalsForEvent(evKey, game.tier.id);
+            if (selectedRivalIdx === 2 && !medals.bronze) { medals.bronze = true; medalWon = '🥉 BRONZE MEDAL EARNED!'; }
+            if (selectedRivalIdx === 3 && !medals.silver) { medals.silver = true; medalWon = '🥈 SILVER MEDAL EARNED!'; }
+            if (selectedRivalIdx === 4 && !medals.gold)   { medals.gold = true;   medalWon = '🥇 GOLD MEDAL EARNED!'; }
+            playTone(784, 0.14, 'square', 0.06);
+            setTimeout(() => playTone(1046, 0.22, 'square', 0.06), 130);
         } else {
-            playTone(220, 0.2, 'sawtooth', 0.06);
+            playTone(220, 0.25, 'sawtooth', 0.05);
         }
         persistSave();
 
-        document.getElementById('resBadge').textContent = won ? 'VICTORY!' : 'DEFEAT';
-        document.getElementById('resBadge').style.color = won ? '#06d6a0' : '#ef476f';
-        document.getElementById('resSubtitle').textContent = won
-            ? `You defeated ${game.rival.name}!`
-            : `${game.rival.name} touched the wall first.`;
-        document.getElementById('resPlayerTime').textContent = finalPlayerTime.toFixed(2) + 's';
-        document.getElementById('resRivalTime').textContent = rivalTime.toFixed(2) + 's';
-        document.getElementById('resWrNote').textContent = `25m SCM WR: ${wr.toFixed(2)}s (Player floor: ${(wr - 1).toFixed(2)}s)`;
+        document.getElementById('resHeadline').textContent = won ? 'YOU WIN!' : 'DEFEAT';
+        document.getElementById('resHeadline').style.color = won ? '#06d6a0' : '#f87171';
+        const mBadge = document.getElementById('resMedalBadge');
+        if (medalWon) { mBadge.textContent = medalWon; mBadge.classList.remove('hidden'); }
+        else { mBadge.classList.add('hidden'); }
 
-        const um = document.getElementById('resUnlockMsg');
-        if (unlockMsg) {
-            um.textContent = unlockMsg;
-            um.classList.remove('hidden');
-        } else {
-            um.classList.add('hidden');
-        }
+        document.getElementById('resPlayerTime').textContent = formatTime(finalPlayerTime);
+        document.getElementById('resRivalTime').textContent = formatTime(rivalTime);
+        document.getElementById('resWrNote').textContent = `25m SCM WR: ${formatTime(game.wr)} (Player floor: ${formatTime(game.wr - 1)})`;
+        document.getElementById('resPbNote').classList.toggle('hidden', !isNewPb);
         document.getElementById('resultsModal').classList.remove('hidden');
     }
 
-    // ==================== MAIN LOOP ====================
+    function drawPool() {
+        const w = canvas.width, h = canvas.height;
+        const pad = Math.max(36, w * 0.06);
+        const now = performance.now() * 0.001;
+
+        // 1. Deep turquoise water base gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#0369a1');
+        grad.addColorStop(0.5, '#0284c7');
+        grad.addColorStop(1, '#0369a1');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Lane floor T-lines (bottom of pool markings)
+        const drawFloorLine = (cy) => {
+            ctx.fillStyle = 'rgba(4, 21, 36, 0.35)';
+            ctx.fillRect(pad + 10, cy - 4, w - pad * 2 - 20, 8);
+            // Left T
+            ctx.fillRect(pad + 6, cy - 18, 6, 36);
+            // Right T
+            ctx.fillRect(w - pad - 12, cy - 18, 6, 36);
+        };
+        drawFloorLine(h * 0.28);
+        drawFloorLine(h * 0.72);
+
+        // 3. Animated water caustics / shimmer ripples
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
+        ctx.lineWidth = 2;
+        for (let y = 16; y < h; y += 26) {
+            ctx.beginPath();
+            for (let x = 18; x <= w - 18; x += 22) {
+                const wave = Math.sin(x * 0.035 + now * 2.4 + y * 0.12) * 3.5;
+                if (x === 18) ctx.moveTo(x, y + wave);
+                else ctx.lineTo(x, y + wave);
+            }
+            ctx.stroke();
+        }
+
+        // 4. Tiled Pool Walls
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 0, 20, h);
+        ctx.fillRect(w - 20, 0, 20, h);
+        ctx.fillStyle = '#94a3b8';
+        for (let ty = 0; ty < h; ty += 24) {
+            ctx.fillRect(0, ty, 20, 2);
+            ctx.fillRect(w - 20, ty, 20, 2);
+        }
+        // Dark coping edge
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(20, 0, 4, h);
+        ctx.fillRect(w - 24, 0, 4, h);
+
+        // 5. Starting blocks (for dive events)
+        const hasDive = game.stroke !== 'back';
+        const drawBlock = (by) => {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(4, by - 14, 24, 28);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(6, by - 11, 20, 22);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(20, by - 11, 6, 22);
+        };
+        if (hasDive) {
+            drawBlock(h * 0.28);
+            drawBlock(h * 0.72);
+        }
+
+        // 6. Red & White Anti-Wave Lane Dividers
+        const drawLaneRope = (ry) => {
+            ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(20, ry + 3);
+            ctx.lineTo(w - 20, ry + 3);
+            ctx.stroke();
+
+            const segW = 14;
+            for (let x = 22; x < w - 22; x += segW) {
+                const bob = Math.sin(now * 3.2 + x * 0.06) * 1.4;
+                const isRed = Math.floor((x - 22) / segW) % 2 === 0;
+                const isEnd = x < 85 || x > w - 85;
+                ctx.fillStyle = isEnd ? '#ef4444' : (isRed ? '#ef4444' : '#f8fafc');
+                ctx.beginPath();
+                ctx.roundRect(x, ry - 4.5 + bob, segW - 1, 9, 3);
+                ctx.fill();
+            }
+        };
+        drawLaneRope(10);
+        drawLaneRope(h * 0.50);
+        drawLaneRope(h - 10);
+
+        // Helper: resolve current stroke (handles IM quarter switching)
+        const getActiveStroke = (pos) => {
+            if (game.stroke !== 'im') return game.stroke;
+            const frac = Math.min(0.999, pos / Math.max(1, game.dist));
+            if (frac < 0.25) return 'fly';
+            if (frac < 0.50) return 'back';
+            if (frac < 0.75) return 'breast';
+            return 'free';
+        };
+
+        // Helper: draw distinct stroke swimmer graphics + starting dive arc
+        const drawSwimmer = (pos, baseY, suit, name, anim) => {
+            const totalLaps = Math.max(1, Math.round(game.dist / 25));
+            const lapIdx = Math.min(totalLaps - 1, Math.floor(pos / 25));
+            const facingRight = (lapIdx % 2 === 0);
+            const activeStroke = getActiveStroke(pos);
+
+            let x = getSwimmerX(pos);
+            let y = baseY;
+            let rot = 0;
+            let onBlock = false;
+            let diving = false;
+
+            if (hasDive && pos < 2.2) {
+                if (game.phase === 'waiting' || game.phase === 'countdown') {
+                    onBlock = true;
+                    x = 22;
+                    y = baseY - 12;
+                } else {
+                    // Smooth diving arc into the water over the first 2.2m
+                    diving = true;
+                    const t = Math.max(0, Math.min(1, pos / 2.2));
+                    const arc = Math.sin(t * Math.PI) * 26;
+                    y = baseY - arc - (1 - t) * 10;
+                    rot = -0.35 + t * 0.75;
+                }
+            }
+
+            // White water wake trail when swimming
+            if (!onBlock && !diving && pos > 0.2) {
+                const dir = facingRight ? -1 : 1;
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+                for (let k = 1; k <= 3; k++) {
+                    const r = 6 - k * 1.2 + Math.sin(anim * 5 + k) * 1.2;
+                    ctx.beginPath();
+                    ctx.arc(x + dir * (20 + k * 9), y + Math.sin(anim * 4 + k) * 3, Math.max(1, r), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            ctx.save();
+            ctx.translate(x, y);
+            if (!facingRight) ctx.scale(-1, 1);
+            if (rot !== 0) ctx.rotate(rot);
+
+            // Soft shadow under swimmer
+            ctx.fillStyle = 'rgba(2, 16, 28, 0.35)';
+            ctx.beginPath();
+            ctx.ellipse(0, 8, 22, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (onBlock) {
+                // Crouched on starting block ready to dive
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.arc(8, -8, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = suit;
+                ctx.beginPath();
+                ctx.roundRect(-14, -4, 24, 13, 6);
+                ctx.fill();
+                ctx.strokeStyle = '#041524';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            } else if (diving) {
+                // Streamlined dive pose
+                ctx.fillStyle = '#fed7aa';
+                ctx.fillRect(10, -3, 18, 6);
+                ctx.fillStyle = suit;
+                ctx.beginPath();
+                ctx.roundRect(-18, -7, 30, 14, 7);
+                ctx.fill();
+                ctx.strokeStyle = '#041524';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.arc(10, 0, 7, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (activeStroke === 'free') {
+                // Freestyle: smooth alternating arms + flutter kick
+                const armPhase = anim * 2.2;
+                const kick = Math.sin(anim * 7.5) * 4;
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                // Legs
+                ctx.beginPath(); ctx.moveTo(-18, -3); ctx.lineTo(-30, -3 + kick); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-18, 3);  ctx.lineTo(-30, 3 - kick);  ctx.stroke();
+                // Left/Right alternating arms
+                ctx.beginPath(); ctx.moveTo(4, -7); ctx.lineTo(4 + Math.cos(armPhase) * 18, -12 + Math.sin(armPhase) * 6); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(4, 7);  ctx.lineTo(4 + Math.cos(armPhase + Math.PI) * 18, 12 + Math.sin(armPhase + Math.PI) * 6); ctx.stroke();
+                // Torso
+                ctx.fillStyle = suit;
+                ctx.beginPath(); ctx.roundRect(-19, -8, 36, 16, 8); ctx.fill();
+                ctx.strokeStyle = '#041524'; ctx.lineWidth = 2; ctx.stroke();
+                // Cap
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath(); ctx.arc(14, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+            } else if (activeStroke === 'back') {
+                // Backstroke: face-up goggles visible + overhead alternating arms
+                const armPhase = anim * 2.3;
+                const kick = Math.sin(anim * 7) * 4;
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(-18, -3); ctx.lineTo(-30, -3 + kick); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-18, 3);  ctx.lineTo(-30, 3 - kick);  ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(2, -7); ctx.lineTo(2 + Math.cos(armPhase) * 19, -13); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(2, 7);  ctx.lineTo(2 + Math.cos(armPhase + Math.PI) * 19, 13); ctx.stroke();
+                ctx.fillStyle = suit;
+                ctx.beginPath(); ctx.roundRect(-19, -8, 36, 16, 8); ctx.fill();
+                ctx.strokeStyle = '#041524'; ctx.lineWidth = 2; ctx.stroke();
+                // Head & face up
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath(); ctx.arc(14, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#00e5ff';
+                ctx.fillRect(15, -5, 4, 10);
+            } else if (activeStroke === 'breast') {
+                // Breaststroke: straight top-down path with up/down depth scaling (no wriggle/rotation)
+                const p = Math.sin(anim * 2.1);
+                const depthScale = 1 + (p * 0.5 + 0.5) * 0.14; // slightly larger when up to breathe, smaller when under
+                const spread = 6 + (p * 0.5 + 0.5) * 12;
+                ctx.scale(depthScale, depthScale);
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                // Frog kick
+                ctx.beginPath(); ctx.moveTo(-18, -4); ctx.lineTo(-28, -spread * 0.65); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-18, 4);  ctx.lineTo(-28, spread * 0.65);  ctx.stroke();
+                // Symmetric sweeping arms
+                ctx.beginPath(); ctx.moveTo(6, -6); ctx.lineTo(14 + p * 8, -spread); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(6, 6);  ctx.lineTo(14 + p * 8, spread);  ctx.stroke();
+                ctx.fillStyle = suit;
+                ctx.beginPath(); ctx.roundRect(-18, -9, 34, 18, 9); ctx.fill();
+                ctx.strokeStyle = '#041524'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath(); ctx.arc(13, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+            } else {
+                // Butterfly: in-and-out water wave + powerful double-arm sweep + two dolphin legs
+                const p = anim * 2.4;
+                const waveY = Math.sin(p) * 7; // in and out of water undulation
+                const pitch = Math.cos(p) * 0.18;
+                const armX = 6 + Math.cos(p) * 18;
+                const armY = 12 + Math.sin(p) * 5;
+                const dKick = Math.sin(p * 2) * 5;
+                ctx.translate(0, waveY);
+                ctx.rotate(pitch);
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                // Two legs moving together in a dolphin kick
+                ctx.beginPath(); ctx.moveTo(-18, -3.5); ctx.lineTo(-32, -3.5 + dKick); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-18, 3.5);  ctx.lineTo(-32, 3.5 + dKick);  ctx.stroke();
+                // Symmetric double arms
+                ctx.beginPath(); ctx.moveTo(4, -7); ctx.lineTo(armX, -armY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(4, 7);  ctx.lineTo(armX, armY);  ctx.stroke();
+                ctx.fillStyle = suit;
+                ctx.beginPath(); ctx.roundRect(-19, -8.5, 36, 17, 8); ctx.fill();
+                ctx.strokeStyle = '#041524'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath(); ctx.arc(14, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+            }
+
+            ctx.restore();
+
+            // Name tag (always unflipped)
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(name, x, y - 24);
+        };
+
+        drawSwimmer(game.rivalPos, h * 0.28, game.rival.suit, game.rival.name, game.rivalAnim);
+        drawSwimmer(game.playerPos, h * 0.72, saveData.profile.suit, saveData.profile.name, game.playerAnim);
+
+        // Particles
+        for (let i = game.particles.length - 1; i >= 0; i--) {
+            const p = game.particles[i];
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+    }
+
     function loop(ts) {
         const dt = Math.min(0.05, (ts - lastTs) / 1000);
         lastTs = ts;
 
-        if (game.feedbackTimer > 0) {
-            game.feedbackTimer -= dt;
-            if (game.feedbackTimer <= 0) document.getElementById('feedbackPill').classList.add('hidden');
-        }
-
         if (game.phase === 'countdown') {
             game.countdownTimer += dt;
-            if (game.countdownTimer >= 0 && game.countdownStage < 0) {
-                game.countdownStage = 0;
-                showToast('READY', '#ffd166');
-                playTone(440, 0.12);
-                updateActionBtnVisual();
-            } else if (game.countdownTimer >= 1.1 && game.countdownStage < 1) {
-                game.countdownStage = 1;
-                showToast('SET', '#f97316');
-                playTone(440, 0.12);
-                updateActionBtnVisual();
-            } else if (game.countdownTimer >= 2.2 && game.countdownStage < 2) {
-                game.countdownStage = 2;
-                showToast('GO!', '#06d6a0', 650);
-                playTone(880, 0.22);
-                game.phase = 'running';
-                game.diveWindowTimer = 0.9;
-                game.playerSpeed = getTierPaceSpeed() * 0.44;
-                updateActionBtnVisual();
+            if (game.countdownStep === 1 && game.countdownTimer >= 0.9) {
+                game.countdownStep = 2;
+                showBanner('SET...', '#ffd166', 850);
+                playTone(520, 0.12);
+            } else if (game.countdownStep === 2 && game.countdownTimer >= 1.8) {
+                game.phase = 'dive';
+                game.diveTimer = 0.9;
+                showBanner('GO!', '#06d6a0', 600);
+                playTone(880, 0.25, 'square', 0.08);
+                document.getElementById('actionBtn').className = 'btn-turn-ready py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
             }
-        } else if (game.phase === 'running') {
+        } else if (game.phase === 'dive' || game.phase === 'running') {
             game.elapsed += dt;
-
-            if (game.diveWindowTimer > 0) {
-                game.diveWindowTimer = Math.max(0, game.diveWindowTimer - dt);
-                if (game.diveWindowTimer === 0) updateActionBtnVisual();
+            if (game.phase === 'dive') {
+                game.diveTimer -= dt;
+                if (game.diveTimer <= 0) {
+                    game.phase = 'running';
+                    document.getElementById('actionBtn').textContent = 'TURN (↑)';
+                    document.getElementById('actionBtn').className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
+                }
             }
 
             // Rhythm cursor oscillation
-            game.cursorPos += game.cursorDir * game.cursorSpeed * dt;
-            if (game.cursorPos >= 1) { game.cursorPos = 1; game.cursorDir = -1; }
-            if (game.cursorPos <= 0) { game.cursorPos = 0; game.cursorDir = 1; }
-            document.getElementById('rhythmCursor').style.left = (game.cursorPos * 100) + '%';
-            document.getElementById('cadenceLabel').textContent = `Cadence: ${game.cursorSpeed.toFixed(2)}x`;
-            // Tier-calibrated water drag + modest stamina recovery
-            const wr = getWR(selectedStroke, selectedDist);
-            const baseMax = selectedDist / wr;
-            const tierMax = getTierPaceSpeed();
-            game.playerSpeed = Math.max(tierMax * 0.24, game.playerSpeed - dt * tierMax * 0.26);
-            game.playerStamina = Math.min(100, game.playerStamina + dt * 1.8);
-            game.playerDist += game.playerSpeed * dt;
-            game.playerAnimPhase += dt * (2.5 + (game.playerSpeed / baseMax) * 6.5);
+            game.cursor += game.cursorDir * game.cursorSpeed * dt;
+            if (game.cursor >= 0.96) { game.cursor = 0.96; game.cursorDir = -1; }
+            if (game.cursor <= 0.04) { game.cursor = 0.04; game.cursorDir = 1; }
+            document.getElementById('rhythmCursor').style.left = `${game.cursor * 100}%`;
 
-            // Rival pacing
-            const rivalBaseSpeed = selectedDist / game.rivalTargetTime;
-            let paceMod = 1.0;
-            const prog = game.rivalDist / selectedDist;
-            if (game.rival.style === 'Sprinter') paceMod = prog < 0.5 ? 1.06 : 0.94;
-            else if (game.rival.style === 'Closer') paceMod = prog < 0.5 ? 0.94 : 1.06;
-            game.rivalSpeed = rivalBaseSpeed * paceMod;
-            game.rivalDist = Math.min(selectedDist, game.rivalDist + game.rivalSpeed * dt);
-            game.rivalAnimPhase += dt * (2.5 + (game.rivalSpeed / baseMax) * 6.5);
-            game.rivalDir = (Math.floor(game.rivalDist / game.lapLen) % 2 === 0) ? 1 : -1;
+            // Player drag & movement
+            const drag = 0.26;
+            game.playerVel *= Math.max(0, 1 - drag * dt);
+            game.playerPos += game.playerVel * dt;
+            game.playerAnim += dt * (1.2 + game.playerVel * 0.4);
 
-            // Player lap & turn amber -> green indicator
-            const newLap = Math.floor(game.playerDist / game.lapLen);
-            const distInLap = game.playerDist % game.lapLen;
-            if (newLap < game.totalLaps - 1) {
-                if (distInLap >= 20 && distInLap < 22.8 && game.turnTriggeredLap !== newLap) {
-                    game.turnState = 'amber';
-                    updateActionBtnVisual();
-                } else if (distInLap >= 22.8 && distInLap < 25 && game.turnTriggeredLap !== newLap && game.turnState !== 'done') {
-                    game.turnState = 'green';
-                    updateActionBtnVisual();
-                }
+            // Turn window on 50m+ races
+            const totalLaps = Math.max(1, Math.round(game.dist / 25));
+            const curLap = Math.min(totalLaps, Math.floor(game.playerPos / 25) + 1);
+            if (curLap > game.playerLap) {
+                game.playerLap = curLap;
+                game.turnUsed = false;
+                game.turnReady = false;
+                document.getElementById('actionBtn').className = 'btn-turn-idle py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
             }
-            if (newLap > game.playerLap && newLap < game.totalLaps) {
-                game.playerLap = newLap;
-                game.turnTriggeredLap = newLap - 1;
-                game.turnState = 'none';
-                game.playerDir = newLap % 2 === 0 ? 1 : -1;
-                updateActionBtnVisual();
-                document.getElementById('hudLap').textContent = `${game.playerLap + 1}/${game.totalLaps}`;
+            const distInLap = game.playerPos % 25;
+            if (curLap < totalLaps && distInLap >= 21.5 && !game.turnUsed) {
+                game.turnReady = true;
+                document.getElementById('actionBtn').className = 'btn-turn-ready py-3.5 sm:py-4 rounded-xl pixel-font text-[10px] sm:text-xs';
             }
 
-            // Record ghost
-            game.ghostSampleTimer += dt;
-            if (game.ghostSampleTimer >= 0.15) {
-                game.ghostSampleTimer = 0;
-                game.ghostLog.push(Math.round(game.playerDist * 100) / 100);
-            }
-            if (game.pbGhost && game.pbGhost.length) {
-                const idx = Math.min(game.pbGhost.length - 1, Math.floor(game.elapsed / 0.15));
-                game.ghostDist = game.pbGhost[idx];
-            }
+            // Rival constant pace with slight sprint finish
+            const rivalSpeed = game.dist / game.rivalTargetTime;
+            game.rivalPos += rivalSpeed * dt;
+            game.rivalAnim += dt * 3.0;
 
             // Update HUD
-            document.getElementById('hudTimer').textContent = game.elapsed.toFixed(2);
+            document.getElementById('hudTimer').textContent = formatTime(game.elapsed);
+            document.getElementById('hudDist').textContent = `${Math.min(game.dist, Math.floor(game.playerPos))} / ${game.dist}m`;
             document.getElementById('staminaFill').style.width = `${Math.max(0, Math.min(100, game.playerStamina))}%`;
 
-            if (game.playerDist >= selectedDist) {
+            if (game.playerPos >= game.dist) {
+                game.playerPos = game.dist;
                 finishRace();
             }
         }
 
-        // Update splashes
-        for (let i = game.splashes.length - 1; i >= 0; i--) {
-            const p = game.splashes[i];
+        // Particles update
+        for (let i = game.particles.length - 1; i >= 0; i--) {
+            const p = game.particles[i];
             p.x += p.vx * dt;
             p.y += p.vy * dt;
             p.life -= dt;
-            if (p.life <= 0) game.splashes.splice(i, 1);
+            if (p.life <= 0) game.particles.splice(i, 1);
         }
 
         drawPool();
-        animId = requestAnimationFrame(loop);
+        rafId = requestAnimationFrame(loop);
     }
 
-    // ==================== DRAWING ====================
-    function drawPool() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
-
-        // Pool background water
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#0284c7');
-        grad.addColorStop(0.5, '#0369a1');
-        grad.addColorStop(1, '#075985');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        const poolLeft = Math.max(24, w * 0.05);
-        const poolRight = w - poolLeft;
-        const poolW = poolRight - poolLeft;
-        const laneTop = Math.max(70, h * 0.16);
-        const laneH = Math.min(150, (h * 0.50) / 2);
-
-        // Deck walls
-        ctx.fillStyle = '#0f2942';
-        ctx.fillRect(0, 0, poolLeft, h);
-        ctx.fillRect(poolRight, 0, w - poolRight, h);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(poolLeft - 6, laneTop - 10, 6, laneH * 2 + 20);
-        ctx.fillRect(poolRight, laneTop - 10, 6, laneH * 2 + 20);
-
-        // Bottom lane floor stripes
-        for (let i = 0; i < 2; i++) {
-            const cy = laneTop + laneH * i + laneH * 0.5;
-            ctx.fillStyle = 'rgba(255,255,255,0.16)';
-            ctx.fillRect(poolLeft + 18, cy - 3, poolW - 36, 6);
-            // T-marks
-            ctx.fillRect(poolLeft + 18, cy - 16, 6, 32);
-            ctx.fillRect(poolRight - 24, cy - 16, 6, 32);
-        }
-
-        // Lane dividers (buoy rope)
-        for (let d = 0; d <= 2; d++) {
-            const ry = laneTop + d * laneH;
-            for (let x = poolLeft; x < poolRight; x += 22) {
-                ctx.fillStyle = (Math.floor(x / 22) % 2 === 0) ? '#ef476f' : '#f8fafc';
-                ctx.fillRect(x, ry - 4, 14, 8);
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('titleStartBtn').onclick = () => {
+        playTone(660, 0.08, 'square', 0.06);
+        try {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
             }
-        }
-
-        // Lane name tags
-        const playerLabel = (saveData.profile?.name || 'YOU').toUpperCase();
-        ctx.font = 'bold 12px "Press Start 2P", monospace';
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.fillText(playerLabel, poolLeft + 12, laneTop + 20);
-        if (game.mode === 'race' && game.rival) {
-            ctx.fillText(game.rival.name, poolLeft + 12, laneTop + laneH + 20);
-        }
-
-        const playerSuit = saveData.profile?.suitColor || '#00e5ff';
-
-        // PB Ghost
-        if (game.pbGhost && game.pbGhost.length) {
-            const gLap = Math.floor(game.ghostDist / game.lapLen);
-            const gDir = gLap % 2 === 0 ? 1 : -1;
-            const gFrac = (game.ghostDist % game.lapLen) / game.lapLen;
-            const gx = poolLeft + (gDir === 1 ? gFrac : 1 - gFrac) * poolW;
-            const gy = laneTop + laneH * 0.5;
-            ctx.save();
-            ctx.globalAlpha = 0.35;
-            drawSwimmer(gx, gy, gDir, getActiveStroke(game.ghostDist), game.elapsed * 7, playerSuit, true, saveData.profile?.gender);
-            ctx.restore();
-        }
-
-        // Player Swimmer
-        const pFrac = (game.playerDist >= selectedDist)
-            ? ((game.totalLaps % 2 === 1) ? 1 : 0)
-            : ((game.playerDist % game.lapLen) / game.lapLen);
-        const px = poolLeft + (game.playerDir === 1 ? pFrac : 1 - pFrac) * poolW;
-        const py = laneTop + laneH * 0.5;
-        drawSwimmer(px, py, game.playerDir, getActiveStroke(game.playerDist), game.playerAnimPhase, playerSuit, false, saveData.profile?.gender);
-
-        // Rival Swimmer
-        if (game.mode === 'race' && game.rival) {
-            const rFrac = (game.rivalDist >= selectedDist)
-                ? ((game.totalLaps % 2 === 1) ? 1 : 0)
-                : ((game.rivalDist % game.lapLen) / game.lapLen);
-            const rx = poolLeft + (game.rivalDir === 1 ? rFrac : 1 - rFrac) * poolW;
-            const ry = laneTop + laneH * 1.5;
-            drawSwimmer(rx, ry, game.rivalDir, getActiveStroke(game.rivalDist), game.rivalAnimPhase, game.rival.suit, false, 'male');
-        }
-
-        // Splashes
-        game.splashes.forEach(p => {
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.fillRect(p.x, p.y, p.size, p.size);
-        });
-        ctx.globalAlpha = 1;
-    }
-
-    function drawSwimmer(x, y, dir, stroke, phase, suitColor, isGhost, gender) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(dir, 1);
-
-        const bodyColor = isGhost ? '#90f1ef' : '#f4c29f';
-        const capColor = isGhost ? '#00e5ff' : suitColor;
-        const isFemale = gender === 'female';
-
-        if (stroke === 'back') {
-            // Backstroke: face up, alternating helicopter arms
-            const kick = Math.sin(phase * 2.2) * 5;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(-26, -7 + kick * 0.3, 12, 6);
-            ctx.fillRect(-26, 1 - kick * 0.3, 12, 6);
-            ctx.fillStyle = suitColor;
-            ctx.fillRect(-14, -9, 24, 18);
-            const a1 = Math.sin(phase) * 16;
-            const a2 = -a1;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(2 + a1 * 0.6, -18, 12, 6);
-            ctx.fillRect(2 + a2 * 0.6, 12, 12, 6);
-            ctx.fillStyle = capColor;
-            ctx.fillRect(10, -8, 12, 16);
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(16, -5, 4, 10); // goggles facing up
-        } else if (stroke === 'breast') {
-            // Breaststroke: symmetric pull & frog kick
-            const frog = Math.max(0, Math.sin(phase));
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(-26 - frog * 4, -10 - frog * 8, 14, 6);
-            ctx.fillRect(-26 - frog * 4, 4 + frog * 8, 14, 6);
-            ctx.fillStyle = suitColor;
-            ctx.fillRect(-14, -9, 24, 18);
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(4 + frog * 8, -14 - frog * 6, 12, 6);
-            ctx.fillRect(4 + frog * 8, 8 + frog * 6, 12, 6);
-            ctx.fillStyle = capColor;
-            ctx.fillRect(10, -8, 12, 16);
-        } else if (stroke === 'fly') {
-            // Butterfly: dolphin undulation & double arm sweep
-            const wave = Math.sin(phase) * 6;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(-28, -6 + wave * 0.5, 14, 12);
-            ctx.fillStyle = suitColor;
-            ctx.fillRect(-14, -9, 24, 18);
-            const armX = Math.cos(phase) * 14;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(2 + armX, -18, 14, 7);
-            ctx.fillRect(2 + armX, 11, 14, 7);
-            ctx.fillStyle = capColor;
-            ctx.fillRect(10, -8, 12, 16);
-        } else {
-            // Freestyle: alternating windmill arms & flutter kick
-            const kick = Math.sin(phase * 2.6) * 5;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(-26, -7 + kick * 0.3, 12, 6);
-            ctx.fillRect(-26, 1 - kick * 0.3, 12, 6);
-            ctx.fillStyle = suitColor;
-            ctx.fillRect(-14, -9, 24, 18);
-            const a1 = Math.sin(phase) * 14;
-            const a2 = -a1;
-            ctx.fillStyle = bodyColor;
-            ctx.fillRect(2 + a1, -16, 14, 6);
-            ctx.fillRect(2 + a2, 10, 14, 6);
-            ctx.fillStyle = capColor;
-            ctx.fillRect(10, -8, 12, 16);
-        }
-
-        // Small ponytail/hair detail for female swimmer
-        if (isFemale && !isGhost) {
-            ctx.fillStyle = '#3b2416';
-            ctx.fillRect(4, -5, 6, 10);
-        }
-
-        ctx.restore();
-    }
-
-    // ==================== EVENT WIRING ====================
-    const titleStartBtn = document.getElementById('titleStartBtn');
-    if (titleStartBtn) {
-        titleStartBtn.onclick = () => {
-            ensureAudio();
-            playTone(660, 0.08, 'square', 0.06);
-            try {
-                if (document.documentElement.requestFullscreen) {
-                    document.documentElement.requestFullscreen().catch(() => {});
-                }
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('landscape').catch(() => {});
-                }
-            } catch (_) {}
-            document.getElementById('titleScreen').classList.add('hidden');
-            document.getElementById('landingScreen').classList.remove('hidden');
-            renderLanding();
-        };
-    }
-    document.getElementById('startCareerBtn').onclick = openMenuFromLanding;
-    document.getElementById('howToPlayBtn').onclick = () => {
-        playTone(540, 0.05);
-        document.getElementById('howToPlayModal').classList.remove('hidden');
+        } catch (_) {}
+        document.getElementById('titleScreen').classList.add('hidden');
+        document.getElementById('landingScreen').classList.remove('hidden');
+        renderCreator();
     };
-    const closeHowToPlay = () => {
-        playTone(460, 0.05);
-        document.getElementById('howToPlayModal').classList.add('hidden');
-    };
-    document.getElementById('closeHowToPlayBtn').onclick = closeHowToPlay;
-    document.getElementById('howToPlayGotItBtn').onclick = closeHowToPlay;
 
-    document.getElementById('exitGameBtn').onclick = () => {
-        playTone(360, 0.08, 'triangle', 0.06);
+    document.getElementById('swimmerNameInput').addEventListener('input', (e) => {
+        const cleaned = e.target.value.toUpperCase().slice(0, 12);
+        saveData.profile.name = cleaned || 'YOU';
+        document.getElementById('previewNameLabel').textContent = saveData.profile.name;
+    });
+    document.getElementById('genderMaleBtn').onclick = () => { saveData.profile.gender = 'M'; playTone(520, 0.04); renderCreator(); };
+    document.getElementById('genderFemaleBtn').onclick = () => { saveData.profile.gender = 'F'; playTone(560, 0.04); renderCreator(); };
+    document.getElementById('saveProfileBtn').onclick = openMenuFromLanding;
+
+    document.getElementById('editSwimmerBtn').onclick = () => {
         document.getElementById('menuScreen').classList.add('hidden');
-        document.getElementById('exitScreen').classList.remove('hidden');
-    };
-    document.getElementById('exitResumeBtn').onclick = () => {
-        playTone(520, 0.05);
-        document.getElementById('exitScreen').classList.add('hidden');
-        document.getElementById('menuScreen').classList.remove('hidden');
-        renderMenu();
-    };
-    document.getElementById('exitBackToTitleBtn').onclick = () => {
-        playTone(480, 0.05);
-        document.getElementById('exitScreen').classList.add('hidden');
-        document.getElementById('titleScreen').classList.remove('hidden');
+        document.getElementById('landingScreen').classList.remove('hidden');
+        renderCreator();
     };
 
-    document.getElementById('achievementsBtn').onclick = () => {
-        playTone(600, 0.05);
+    document.getElementById('howToPlayBtn').onclick = () => document.getElementById('howToPlayModal').classList.remove('hidden');
+    document.getElementById('closeHowToPlayBtn').onclick = () => document.getElementById('howToPlayModal').classList.add('hidden');
+
+    document.getElementById('openAchBtn').onclick = () => {
+        achTierId = selectedTierId;
+        achStroke = selectedStroke;
+        achDist = selectedDist;
         document.getElementById('menuScreen').classList.add('hidden');
         document.getElementById('achievementsScreen').classList.remove('hidden');
         renderAchievements();
     };
-    document.getElementById('achBackBtn').onclick = () => {
-        playTone(480, 0.05);
+    document.getElementById('closeAchBtn').onclick = () => {
         document.getElementById('achievementsScreen').classList.add('hidden');
         document.getElementById('menuScreen').classList.remove('hidden');
         renderMenu();
     };
-    document.getElementById('editSwimmerBtn').onclick = () => {
+
+    document.getElementById('exitGameBtn').onclick = () => {
         document.getElementById('menuScreen').classList.add('hidden');
-        document.getElementById('landingScreen').classList.remove('hidden');
-        renderLanding();
+        document.getElementById('exitScreen').classList.remove('hidden');
     };
-    document.getElementById('soundToggleBtn').onclick = (e) => {
-        soundOn = !soundOn;
-        e.target.textContent = soundOn ? '🔊 SFX ON' : '🔇 SFX OFF';
-    };
-    document.getElementById('fullscreenBtn').onclick = () => {
-        if (document.documentElement.requestFullscreen) {
-            document.documentElement.requestFullscreen().catch(() => {});
-        }
-    };
-    document.getElementById('enterPoolBtn').onclick = startRace;
-    document.getElementById('letsRaceBtn').onclick = () => {
-        if (game.phase !== 'waiting') return;
-        ensureAudio();
-        playTone(660, 0.08, 'square', 0.06);
-        document.getElementById('letsRaceOverlay').classList.add('hidden');
-        game.phase = 'countdown';
-        game.countdownTimer = 0;
-        game.countdownStage = -1;
-        updateActionBtnVisual();
-    };
-    document.getElementById('backToMenuBtn').onclick = returnToMenu;
-    document.getElementById('resMenuBtn').onclick = returnToMenu;
-    document.getElementById('resRetryBtn').onclick = startRace;
-
-    document.getElementById('strokeBtn').addEventListener('click', handleStrokeInput);
-    document.getElementById('actionBtn').addEventListener('click', handleActionInput);
-
-    window.addEventListener('keydown', (e) => {
-        if (game.phase !== 'running' && game.phase !== 'countdown') return;
-        if (e.repeat) return;
-        const k = e.key.toLowerCase();
-        if (k === ' ' || k === 'a' || k === 'd' || k === 'arrowleft' || k === 'arrowright') {
-            e.preventDefault();
-            handleStrokeInput();
-        } else if (k === 'w' || k === 'arrowup') {
-            e.preventDefault();
-            handleActionInput();
-        }
-    });
-
-    // Init
-    window.initSwimmingRivals = function initSwimmingRivals() {
-        renderLanding();
+    document.getElementById('exitBackToMenuBtn').onclick = () => {
+        document.getElementById('exitScreen').classList.add('hidden');
+        document.getElementById('menuScreen').classList.remove('hidden');
         renderMenu();
     };
-    window.initSwimmingRivals();
-    </script>
+    document.getElementById('exitToTitleBtn').onclick = () => {
+        document.getElementById('exitScreen').classList.add('hidden');
+        document.getElementById('titleScreen').classList.remove('hidden');
+    };
+
+    document.getElementById('menuStepBackBtn').onclick = () => {
+        if (menuStep > 1) { menuStep--; playTone(460, 0.05); renderMenu(); }
+    };
+    document.getElementById('enterPoolBtn').onclick = startRace;
+    document.getElementById('letsRaceBtn').onclick = beginCountdown;
+    document.getElementById('strokeBtn').onclick = handleStrokeInput;
+    document.getElementById('actionBtn').onclick = handleActionInput;
+
+    document.getElementById('quitRaceBtn').onclick = () => {
+        game.phase = 'idle';
+        document.getElementById('raceScreen').classList.add('hidden');
+        document.getElementById('menuScreen').classList.remove('hidden');
+        renderMenu();
+    };
+    document.getElementById('resMenuBtn').onclick = () => {
+        document.getElementById('resultsModal').classList.add('hidden');
+        document.getElementById('raceScreen').classList.add('hidden');
+        document.getElementById('menuScreen').classList.remove('hidden');
+        renderMenu();
+    };
+    document.getElementById('resRetryBtn').onclick = startRace;
+
+    window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+            if (game.phase === 'running' || game.phase === 'dive') {
+                e.preventDefault();
+                handleStrokeInput();
+            }
+        } else if (e.code === 'ArrowUp' || e.code === 'KeyW') {
+            if (game.phase === 'running' || game.phase === 'dive') {
+                e.preventDefault();
+                handleActionInput();
+            }
+        }
+    });
+})();
+</script>
 </body>
 </html>
