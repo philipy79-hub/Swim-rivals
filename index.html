@@ -148,7 +148,7 @@
     <!-- ==================== 4. ACHIEVEMENTS & STATS ==================== -->
     <section id="achievementsScreen" class="hidden w-full h-full flex flex-col bg-gradient-to-b from-[#06223b] to-[#041524] p-3 sm:p-5 overflow-y-auto">
         <div class="w-full max-w-4xl mx-auto flex items-center justify-between pb-3 border-b border-sky-400/30">
-            <h2 class="pixel-font text-xs sm:text-sm text-[#ffd166]">🏆 STATS &amp; MEDALS</h2>
+            <h2 id="achTitle" class="pixel-font text-xs sm:text-sm text-[#ffd166]">🏆 STATS &amp; MEDALS</h2>
             <button id="closeAchBtn" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold">← BACK</button>
         </div>
         <div id="achSummaryStrip" class="w-full max-w-4xl mx-auto grid grid-cols-3 gap-2 my-3"></div>
@@ -288,10 +288,18 @@
     ];
 
     const TIERS = [
-        { id: 'club', name: 'Club', mult: [1.38, 1.32, 1.26, 1.21, 1.16], maleNames: ['Sam', 'Ben', 'Jack', 'Dan', 'Alex'], femaleNames: ['Emma', 'Mia', 'Chloe', 'Lily', 'Amy'] },
-        { id: 'county', name: 'County', mult: [1.22, 1.18, 1.14, 1.11, 1.08], maleNames: ['Toby', 'Finn', 'Leo', 'Luke', 'Jake'], femaleNames: ['Zoe', 'Maya', 'Ellie', 'Grace', 'Eva'] },
-        { id: 'regional', name: 'Regional', mult: [1.14, 1.11, 1.08, 1.05, 1.03], maleNames: ['Kai', 'Noah', 'Max', 'Cole', 'Ryan'], femaleNames: ['Ruby', 'Isla', 'Aria', 'Ella', 'Nora'] },
-        { id: 'national', name: 'National', mult: [1.07, 1.05, 1.03, 1.01, 1.00], maleNames: ['Liam', 'Owen', 'Theo', 'Adam', 'WR Pace'], femaleNames: ['Nia', 'Leah', 'Kate', 'Jade', 'WR Pace'] }
+        { id: 'club', name: 'Club', mult: [1.34, 1.30, 1.26, 1.22, 1.18], maleNames: ['Sam', 'Ben', 'Jack', 'Dan', 'Philip'], femaleNames: ['Emma', 'Mia', 'Chloe', 'Lily', 'Amy'] },
+        { id: 'county', name: 'County', mult: [1.21, 1.18, 1.15, 1.12, 1.09], maleNames: ['Toby', 'Finn', 'Leo', 'Luke', 'Jake'], femaleNames: ['Zoe', 'Maya', 'Ellie', 'Grace', 'Eva'] },
+        { id: 'regional', name: 'Regional', mult: [1.14, 1.115, 1.09, 1.065, 1.04], maleNames: ['Kai', 'Noah', 'Max', 'Cole', 'Ryan'], femaleNames: ['Ruby', 'Isla', 'Aria', 'Ella', 'Nora'] },
+        { id: 'national', name: 'National', mult: [1.08, 1.065, 1.05, 1.035, 1.02], maleNames: ['Liam', 'Owen', 'Theo', 'Adam', 'WR Pace'], femaleNames: ['Nia', 'Leah', 'Kate', 'Jade', 'WR Pace'] }
+    ];
+
+    const RIVAL_PROFILES = [
+        { id: 'starter', label: '⚡ Fast Starter', mult: (p) => 1.16 - 0.32 * p },
+        { id: 'steady', label: '🎯 Steady Pace', mult: () => 1.0 },
+        { id: 'finisher', label: '🔥 Quick Finisher', mult: (p) => 0.86 + 0.28 * p },
+        { id: 'surger', label: '🌊 Mid Surge', mult: (p) => 0.90 + 0.20 * Math.sin(p * Math.PI) },
+        { id: 'allround', label: '👑 All-Rounder', mult: (p) => 1.03 - 0.06 * Math.sin(p * Math.PI) }
     ];
 
     function getRivalName(tier, idx) {
@@ -362,6 +370,12 @@
 
     function getCurrentEventKey() { return `${selectedStroke}_${selectedDist}`; }
     function getWR(evKey) { return WR_TABLE[evKey] || 25.0; }
+    function getRivalTargetTime(evKey, tierIdx, rivalIdx) {
+        const wr = getWR(evKey);
+        const tier = TIERS[tierIdx];
+        const tierBest = wr * tier.mult[4];
+        return +(tierBest + (4 - rivalIdx) * 0.5).toFixed(2);
+    }
     function getBeatenForEvent(evKey, tierId) {
         if (!saveData.beaten[evKey]) saveData.beaten[evKey] = {};
         if (!saveData.beaten[evKey][tierId]) saveData.beaten[evKey][tierId] = [];
@@ -373,8 +387,22 @@
         return saveData.medals[evKey][tierId];
     }
 
+    function isTierUnlocked(evKey, tierIdx) {
+        if (tierIdx === 0) return true;
+        const prevTier = TIERS[tierIdx - 1];
+        return getBeatenForEvent(evKey, prevTier.id).length >= 5;
+    }
+
     function selectHighestUnlockedRival() {
         const evKey = getCurrentEventKey();
+        // Ensure the currently selected tier is actually unlocked for this event
+        if (!isTierUnlocked(evKey, selectedTierIdx)) {
+            let highestTier = 0;
+            for (let t = 0; t < TIERS.length; t++) {
+                if (isTierUnlocked(evKey, t)) highestTier = t;
+            }
+            selectedTierIdx = highestTier;
+        }
         const tier = TIERS[selectedTierIdx];
         const beaten = getBeatenForEvent(evKey, tier.id);
         let highest = 0;
@@ -518,15 +546,25 @@
             tierWrap.innerHTML = '';
             TIERS.forEach((t, idx) => {
                 const beaten = getBeatenForEvent(evKey, t.id);
+                const unlocked = isTierUnlocked(evKey, idx);
                 const active = idx === selectedTierIdx;
                 const b = document.createElement('button');
-                b.className = `py-2.5 px-3 rounded-xl font-bold text-xs border-2 ${active ? 'bg-[#ffd166] text-[#041524] border-white' : 'bg-[#0a2742] text-sky-100 border-sky-400/40'}`;
-                b.textContent = `${t.name} (${beaten.length}/5)`;
-                b.onclick = () => {
-                    selectedTierIdx = idx;
-                    selectHighestUnlockedRival();
-                    renderMenu();
-                };
+                b.disabled = !unlocked;
+                b.className = `py-2.5 px-3 rounded-xl font-bold text-xs border-2 ${
+                    !unlocked
+                        ? 'opacity-45 bg-slate-900 text-slate-400 border-slate-700 cursor-not-allowed'
+                        : active
+                            ? 'bg-[#ffd166] text-[#041524] border-white'
+                            : 'bg-[#0a2742] text-sky-100 border-sky-400/40'
+                }`;
+                b.textContent = unlocked ? `${t.name} (${beaten.length}/5)` : `🔒 ${t.name}`;
+                if (unlocked) {
+                    b.onclick = () => {
+                        selectedTierIdx = idx;
+                        selectHighestUnlockedRival();
+                        renderMenu();
+                    };
+                }
                 tierWrap.appendChild(b);
             });
 
@@ -537,7 +575,7 @@
             const rWrap = document.getElementById('rivalGrid');
             rWrap.innerHTML = '';
             for (let i = 0; i < 5; i++) {
-                const target = +(wr * tier.mult[i]).toFixed(2);
+                const target = getRivalTargetTime(evKey, selectedTierIdx, i);
                 const isBeaten = beaten.includes(i);
                 const unlocked = i === 0 || beaten.includes(i - 1);
                 const isSel = i === selectedRivalIdx;
@@ -550,6 +588,7 @@
                         <span class="font-bold text-xs text-white">#${5 - i} ${getRivalName(tier, i)}</span>
                         <span>${medal}</span>
                     </div>
+                    <div class="text-[9px] font-bold text-sky-300">${RIVAL_PROFILES[i].label}</div>
                     <div class="pixel-font text-[10px] text-[#ffd166]">${formatTime(target)}</div>
                     <div class="text-[10px] font-bold ${isBeaten ? 'text-emerald-300' : unlocked ? 'text-sky-200' : 'text-slate-400'}">
                         ${isBeaten ? '✓ BEATEN' : unlocked ? 'READY' : '🔒 LOCKED'}
@@ -565,6 +604,9 @@
 
     // Achievements / Stats Screen
     function renderAchievements() {
+        const playerName = (saveData.profile && saveData.profile.name ? saveData.profile.name : 'YOU').toUpperCase();
+        document.getElementById('achTitle').textContent = `🏆 ${playerName} — STATS & MEDALS`;
+
         let totalMedals = 0, totalBeaten = 0, totalPbs = Object.keys(saveData.pbs).length;
         Object.values(saveData.medals).forEach(ev => Object.values(ev).forEach(t => {
             if (t.bronze) totalMedals++; if (t.silver) totalMedals++; if (t.gold) totalMedals++;
@@ -634,7 +676,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
                 ${[0,1,2,3,4].map(i => {
-                    const target = +(wr * tier.mult[i]).toFixed(2);
+                    const target = getRivalTargetTime(evKey, achTierIdx, i);
                     const done = beaten.includes(i);
                     return `<div class="rounded-xl p-2.5 border ${done ? 'bg-emerald-900/40 border-emerald-400' : 'bg-[#041524] border-sky-400/30'}">
                         <div class="text-xs font-bold text-white">#${5 - i} ${getRivalName(tier, i)}</div>
@@ -660,6 +702,7 @@
         wr: 20.08,
         rivalTargetTime: 25.0,
         rivalName: 'Sam',
+        rivalProfileIdx: 0,
         elapsed: 0,
         playerPos: 0,
         playerSpeed: 0,
@@ -669,6 +712,7 @@
         stamina: 100,
         cursor: 0.5,
         cursorDir: 1,
+        perfectStreak: 0,
         particles: [],
         lastLap: 0,
         diveDone: false,
@@ -735,8 +779,9 @@
         game.dist = selectedDist;
         game.tier = tier;
         game.wr = getWR(evKey);
-        game.rivalTargetTime = +(game.wr * tier.mult[selectedRivalIdx]).toFixed(2);
+        game.rivalTargetTime = getRivalTargetTime(evKey, selectedTierIdx, selectedRivalIdx);
         game.rivalName = getRivalName(tier, selectedRivalIdx);
+        game.rivalProfileIdx = selectedRivalIdx;
         game.phase = 'waiting';
         game.elapsed = 0;
         game.playerPos = 0;
@@ -747,6 +792,7 @@
         game.stamina = 100;
         game.cursor = 0.5;
         game.cursorDir = 1;
+        game.perfectStreak = 0;
         game.particles = [];
         game.lastLap = 0;
         game.diveDone = false;
@@ -789,23 +835,25 @@
     function handleStrokeInput() {
         if (game.phase !== 'racing') return;
         const distFromCenter = Math.abs(game.cursor - 0.5);
-        const tierBest = game.wr * game.tier.mult[4];
-        const baseSpeed = game.dist / Math.max(1, tierBest);
+        const baseSpeed = game.dist / Math.max(1, game.rivalTargetTime);
         const staminaFactor = game.stamina < 30 ? (0.78 + (game.stamina / 30) * 0.22) : 1.0;
 
         if (distFromCenter <= 0.088) {
-            game.playerSpeed = Math.min(baseSpeed * 1.14 * staminaFactor, game.playerSpeed + baseSpeed * 0.38 * staminaFactor);
+            game.perfectStreak = Math.min(12, game.perfectStreak + 1);
+            game.playerSpeed = Math.min(baseSpeed * 1.15 * staminaFactor, game.playerSpeed + baseSpeed * 0.40 * staminaFactor);
             game.stamina = Math.max(5, game.stamina - 1.5);
-            showFeedback('PERFECT!', '#34d399');
+            showFeedback(game.perfectStreak >= 3 ? `PERFECT x${game.perfectStreak}!` : 'PERFECT!', '#34d399');
             spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 7);
             playTone(660, 0.06, 'triangle', 0.04);
         } else if (distFromCenter <= 0.22) {
-            game.playerSpeed = Math.min(baseSpeed * 1.02 * staminaFactor, game.playerSpeed + baseSpeed * 0.25 * staminaFactor);
+            game.perfectStreak = Math.max(0, game.perfectStreak - 2);
+            game.playerSpeed = Math.min(baseSpeed * 1.02 * staminaFactor, game.playerSpeed + baseSpeed * 0.26 * staminaFactor);
             game.stamina = Math.max(5, game.stamina - 5.5);
             showFeedback('GOOD', '#fbbf24');
             spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 4);
             playTone(480, 0.05, 'sine', 0.03);
         } else {
+            game.perfectStreak = 0;
             game.playerSpeed = Math.max(baseSpeed * 0.32, game.playerSpeed * 0.68);
             game.stamina = Math.max(5, game.stamina - 11);
             showFeedback('MISS', '#f87171');
@@ -815,19 +863,18 @@
 
     function handleActionInput() {
         if (game.phase !== 'racing') return;
-        const tierBest = game.wr * game.tier.mult[4];
-        const baseSpeed = game.dist / Math.max(1, tierBest);
+        const baseSpeed = game.dist / Math.max(1, game.rivalTargetTime);
         const distInLap = game.playerPos % 25;
         const turnLapIdx = Math.round(game.playerPos / 25);
         if (game.playerPos < 2.2 && !game.diveDone) {
             game.diveDone = true;
-            game.playerSpeed = Math.max(game.playerSpeed, baseSpeed * 1.22);
+            game.playerSpeed = Math.max(game.playerSpeed, baseSpeed * 1.28);
             showFeedback('GREAT DIVE!', '#38bdf8');
             spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 12);
             playTone(720, 0.09, 'triangle', 0.05);
         } else if (game.dist > 25 && game.playerPos >= 22.5 && game.playerPos < game.dist - 2.2 && (distInLap > 22.5 || distInLap < 2.2) && game.lastTurnLap !== turnLapIdx) {
             game.lastTurnLap = turnLapIdx;
-            game.playerSpeed = Math.max(game.playerSpeed, baseSpeed * 1.18);
+            game.playerSpeed = Math.max(game.playerSpeed, baseSpeed * 1.24);
             showFeedback('FAST TURN!', '#38bdf8');
             spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 12);
             playTone(700, 0.09, 'triangle', 0.05);
@@ -837,8 +884,8 @@
     function finishRace() {
         game.phase = 'finished';
         const minAllowed = Math.max(1, game.wr - 1.0);
-        const finalPlayerTime = Math.max(minAllowed, game.elapsed);
         const rivalTime = game.rivalTargetTime;
+        const finalPlayerTime = Math.max(minAllowed, game.elapsed);
         const won = finalPlayerTime <= rivalTime;
 
         const evKey = getCurrentEventKey();
@@ -1123,31 +1170,33 @@
 
         if (game.phase === 'racing') {
             game.elapsed += dt;
-
-            // Rhythm cursor oscillation
-            const cSpeed = 1.05 + (selectedTierIdx * 0.08);
+            // Rhythm cursor oscillation (speeds up with consecutive PERFECTs, capped)
+            const baseCSpeed = 1.05 + (selectedTierIdx * 0.08);
+            const cSpeed = Math.min(2.15, baseCSpeed + game.perfectStreak * 0.085);
             game.cursor += game.cursorDir * cSpeed * dt;
             if (game.cursor >= 1) { game.cursor = 1; game.cursorDir = -1; }
             if (game.cursor <= 0) { game.cursor = 0; game.cursorDir = 1; }
             document.getElementById('rhythmCursor').style.left = `calc(${(game.cursor * 100).toFixed(1)}% - 5px)`;
 
             // Player physics
-            game.playerSpeed = Math.max(0, game.playerSpeed - 0.26 * game.playerSpeed * dt);
+            game.playerSpeed = Math.max(0, game.playerSpeed - 0.22 * game.playerSpeed * dt);
             game.playerPos += game.playerSpeed * dt;
             game.playerAnim += dt * (1.2 + game.playerSpeed * 0.55);
 
             const curLap = Math.floor(game.playerPos / 25);
             if (curLap > game.lastLap && game.playerPos < game.dist) {
                 game.lastLap = curLap;
-                spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 12, '#e0f2fe');
+                spawnSplash(getSwimmerX(game.playerPos), canvas.height * 0.68, 10, '#e0f2fe');
             }
-
-            // Rival constant pace, clamped at finish wall
-            const rivalSpeed = game.dist / game.rivalTargetTime;
+            // Rival paced by profile (Fast Starter, Steady, Quick Finisher, Mid Surge, All-Rounder), clamped at finish wall
+            const baseRivalSpeed = game.dist / game.rivalTargetTime;
             if (game.rivalPos < game.dist) {
+                const prog = Math.min(1, game.rivalPos / game.dist);
+                const profile = RIVAL_PROFILES[game.rivalProfileIdx] || RIVAL_PROFILES[1];
+                const rivalSpeed = baseRivalSpeed * profile.mult(prog);
                 const prevRivalLap = Math.floor(game.rivalPos / 25);
                 game.rivalPos = Math.min(game.dist, game.rivalPos + rivalSpeed * dt);
-                game.rivalAnim += dt * 3.0;
+                game.rivalAnim += dt * (2.6 + (rivalSpeed / baseRivalSpeed) * 0.5);
                 const newRivalLap = Math.floor(game.rivalPos / 25);
                 if (newRivalLap > prevRivalLap && game.rivalPos < game.dist) {
                     spawnSplash(getSwimmerX(game.rivalPos), canvas.height * 0.28, 10, '#e0f2fe');
